@@ -7,7 +7,6 @@ require("ui.mini-icons")
 require("ui.monokai-pro")
 require("ui.lualine")
 require("ui.indent-blankline")
-require("ui.mini-cmdline")
 
 --============================================= editor ==========================================
 require("editor.which-key")
@@ -24,7 +23,6 @@ require("coding.mini-surround")
 require("coding.mini-splitjoin")
 require("coding.nvim-ts-context-commentstring")
 require("coding.mini-comment")
-require("coding.ts-comments")
 require("coding.nvim-ts-autotag")
 require("coding.goto-preview")
 require("coding.mini-snippets")
@@ -48,7 +46,7 @@ require("lang.live-preview")
 
 --============================================= util ============================================
 require("util.committia")
-require("util.vim-tmux-navigator")
+require("util.vim-rex-navigator")
 
 --============================================= ai ==============================================
 require("ai.claudecode")

@@ -9,34 +9,66 @@ want, baby it's open source
 ## Table of Contents
 
 - [Installation](#installation)
-  - [Setup](#setup)
+- [Folders](#folders)
 
 ## Installation
 
-### Setup
+Clone the repo to `~/Documents/dotfiles`. Hammerspoon, Neovim's Markdown linter
+and the zsh completions expect it there.
 
 1. Clone this repository:
 
-```bash
-git clone https://github.com/AdamuAbba/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-```
+   ```bash
+   git clone https://github.com/AdamuAbba/dotfiles.git ~/Documents/dotfiles
+   cd ~/Documents/dotfiles
+   ```
 
-1. Create symlinks:
+2. Install Homebrew and everything in the `Brewfile` (see
+   [homebrew](homebrew/README.md)):
 
-```bash
-bash scripts/utils/symlinks.sh --create
-```
+   ```bash
+   bash homebrew/brew-install.sh
+   ```
 
-1. Install Homebrew packages (macOS):
+3. Install oh-my-zsh and its two extra plugins (see
+   [zshrc-config](zshrc-config/README.md)).
 
-```bash
-# Check homebrew/ directory for Brewfile {outdated}
-brew bundle --file=homebrew/Brewfile
-```
+4. Create the symlinks:
 
-1. Enable git hooks (keeps `homebrew/Brewfile` in sync via a pre-commit hook):
+   ```bash
+   bash scripts/utils/symlinks.sh --create
+   ```
 
-```bash
-git config core.hooksPath .githooks
-```
+5. Turn on the git hook that keeps `homebrew/Brewfile` and `rex/settings.plist`
+   in sync:
+
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+
+6. Work through the "Setting up a new Mac" section of each folder's README
+   below. They cover what lives outside this repo: downloads, keychain items and
+   app permissions.
+
+7. Let `sudo` ask for Touch ID instead of your password. The file lives outside
+   the repo and survives macOS updates:
+
+   ```bash
+   sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local
+   ```
+
+## Folders
+
+- [claude](claude/README.md): Claude Code settings, skills, hooks and plugins
+- [rex](rex/README.md): Rex, and getting programs back after a server restart
+- [terminal-browser](terminal-browser/README.md): the browser that runs in a
+  terminal pane
+- [homebrew](homebrew/README.md): the package list and how it stays current
+- [hammerspoon](hammerspoon/README.md): window rules, watchers and menus
+- [scripts](scripts/README.md): what each script does and what runs it
+- [cargo](cargo/README.md): Cargo settings and the kache compiler cache
+- [zshrc-config](zshrc-config/README.md): the zsh files and their load order
+- [tmux](tmux/README.md): tmux, its scripts and plugins
+- [aerospace](aerospace/README.md): workspaces and window rules
+- [karabiner](karabiner/README.md): key remapping
+- [nvim](nvim/README.md): Neovim

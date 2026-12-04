@@ -1,9 +1,113 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/abba/.claude/mods"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Bash(sh -n /Users/abba/Documents/dotfiles/scripts/ai/run-prompt.sh)",
+      "Bash(git submodule *)",
+      "mcp__argent"
+    ],
+    "deny": [
+      "mcp__peekaboo__action",
+      "mcp__peekaboo__agent",
+      "mcp__peekaboo__app",
+      "mcp__peekaboo__browser",
+      "mcp__peekaboo__click",
+      "mcp__peekaboo__clipboard",
+      "mcp__peekaboo__dialog",
+      "mcp__peekaboo__drag",
+      "mcp__peekaboo__menu",
+      "mcp__peekaboo__paste",
+      "mcp__peekaboo__press",
+      "mcp__peekaboo__scroll",
+      "mcp__peekaboo__select_text",
+      "mcp__peekaboo__set_value",
+      "mcp__peekaboo__space",
+      "mcp__peekaboo__type",
+      "mcp__peekaboo__window"
+    ],
+    "defaultMode": "auto"
   },
   "model": "opus",
+  "disableClaudeAiConnectors": false,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/no-em-dash.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|mcp__github__(push_files|create_or_update_file)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/no-secret-bypass.sh",
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/md-preview.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/md-preview.sh stop",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/rex-session-map.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/rex-session-map.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -13,7 +117,15 @@
     "context7@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": false,
-    "figma@claude-plugins-official": false
+    "swift-lsp@claude-plugins-official": true,
+    "kotlin-lsp@claude-plugins-official": true,
+    "ruby-lsp@claude-plugins-official": true,
+    "typescript-native-lsp@anthropic-plugin-directory": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "code-block-copy@inline": false,
+    "bg-progress@inline": true,
+    "prismantis@prismantis": true,
+    "visual-explainer@visual-explainer-marketplace": true
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -21,23 +133,82 @@
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
       }
+    },
+    "prismantis": {
+      "source": {
+        "source": "github",
+        "repo": "NahumLitvin/prismantis"
+      }
+    },
+    "visual-explainer-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "nicobailon/visual-explainer"
+      }
+    }
+  },
+  "spinnerTipsEnabled": false,
+  "awaySummaryEnabled": false,
+  "pluginConfigs": {
+    "prismantis@prismantis": {
+      "options": {
+        "diagramHints": true,
+        "issueHint": false,
+        "theme": "dracula",
+        "tableStyle": "box",
+        "taskStyle": "progress",
+        "listMarker": "dots",
+        "headingStyle": "banner",
+        "copyButtonStyle": "inline",
+        "promptStyle": "framed",
+        "replyStyle": "framed",
+        "bubbleLabels": "large",
+        "clock": "off",
+        "toolStyle": "tree-bold",
+        "toolOutput": "full",
+        "diffStyle": "card",
+        "codeStyle": "framed",
+        "pieStyle": "bars"
+      }
     }
   },
   "tui": "fullscreen",
   "theme": "dark",
-  "editorMode": "vim",
+  "editorMode": "normal",
   "vimInsertModeRemaps": {
     "jj": "<Esc>"
   },
-  "teammateMode": "tmux",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "syncClaudeAiSkills": false,
-  "syncClaudeAiPlugins": false,
-  "disableClaudeAiConnectors": true,
-  "permissions": {
-    "defaultMode": "auto"
+  "autoCompactEnabled": true,
+  "autoContinueAtUsageLimit": true,
+  "teammateMode": "auto",
+  "remoteControlAtStartup": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — github.com/AdamuAbba/open-source-notes (confirmed via gh; no rulesets or protected branches listed, default branch main)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (default); no branch protection rules or rulesets listed via gh for AdamuAbba/open-source-notes",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (github.com/AdamuAbba/open-source-notes) and its remote only — public, so only this repo's own work belongs here; confidential/secret material is never cleared into it by visibility",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal/hobby writing and Bitcoin/Lightning open-source learning notes (this repo is a Markdown knowledge base with companion Rust demo apps; no production code or infra)",
+      "**Trusted repo**: /Users/abba/Documents/open-source-notes (github.com/AdamuAbba/open-source-notes, public) — only this repo's own work (articles, companion Rust apps) belongs here; content ported from elsewhere is not its own work",
+      "**Org-specific CLIs**: None configured",
+      "Routine Bitcoin/Lightning tooling observed in this project's usage (nigiri, bdk-cli, payjoin-cli, rustup, cargo) are personal dev-environment tools, not org-specific CLIs"
+    ]
   }
 }

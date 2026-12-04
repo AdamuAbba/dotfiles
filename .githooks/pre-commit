@@ -1,7 +1,13 @@
 #!/bin/sh
-# Keep homebrew/Brewfile in sync with installed packages.
+# Keep homebrew/Brewfile in sync with installed packages, and rex/settings.plist
+# with the Rex app's Settings, which Rex keeps only in its macOS preferences.
 
 if command -v brew >/dev/null 2>&1; then
   brew bundle dump --file=homebrew/Brewfile --force
   git add homebrew/Brewfile
+fi
+
+if [ -x scripts/utils/rex-settings.sh ] && defaults read com.superlogical.rex >/dev/null 2>&1; then
+  REX_SETTINGS_FILE=rex/settings.plist scripts/utils/rex-settings.sh export >/dev/null
+  git add rex/settings.plist
 fi

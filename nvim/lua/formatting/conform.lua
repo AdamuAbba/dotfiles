@@ -25,6 +25,7 @@ require("conform").setup({
     graphql = { "prettier" },
     handlebars = { "prettier" },
     html = { "prettier" },
+    hurl = { "hurlfmt" },
     javascript = { "prettier" },
     javascriptreact = { "prettier" },
     json = { "prettier" },

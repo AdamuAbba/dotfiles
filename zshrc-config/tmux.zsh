@@ -1,5 +1,7 @@
 ZSH_TMUX_AUTOSTART_ONCE=true
 ZSH_TMUX_AUTOSTART=true
+# Rex is its own multiplexer: no tmux in Rex terminals, only in Ghostty and the rest
+[[ -n "$REX_BLOCK" ]] && ZSH_TMUX_AUTOSTART=false
 ZSH_TMUX_AUTOCONNECT=true
 ZSH_TMUX_AUTOQUIT=false
 ZSH_TMUX_DEFAULT_SESSION_NAME="default"

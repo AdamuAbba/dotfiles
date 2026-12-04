@@ -1,0 +1,11 @@
+# kache: rustc runs through the compiler cache, so each worktree restores the
+# crates another one already compiled. These are the lines `kache init` writes.
+[build]
+rustc-wrapper = "kache"
+# Cargo doesn't expand ~ or $HOME here, so the path names the user.
+rustdoc = "/Users/abba/.local/lib/kache/shims/rustdoc"
+
+[env]
+HOST_CC = "kache cc"
+HOST_CXX = "kache c++"
+CC_KNOWN_WRAPPER_CUSTOM = "kache"

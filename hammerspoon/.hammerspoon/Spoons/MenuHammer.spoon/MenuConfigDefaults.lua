@@ -381,15 +381,15 @@ menuHammerMenuList = {
           { cons.act.launcher, "Figma" },
         },
       },
-      {
-        cons.cat.action,
-        "",
-        "g",
-        "Ghostty",
-        {
-          { cons.act.launcher, "Ghostty" },
-        },
-      },
+      -- {
+      --   cons.cat.action,
+      --   "",
+      --   "g",
+      --   "Ghostty",
+      --   {
+      --     { cons.act.launcher, "Ghostty" },
+      --   },
+      -- },
       {
         cons.cat.action,
         "",
@@ -473,11 +473,20 @@ menuHammerMenuList = {
       },
       {
         cons.cat.action,
-        "",
+        "shift",
         "r",
         "RN (DevTools)",
         {
           { cons.act.launcher, "React Native DevTools" },
+        },
+      },
+      {
+        cons.cat.action,
+        "",
+        "r",
+        "Rex",
+        {
+          { cons.act.launcher, "Rex" },
         },
       },
       {

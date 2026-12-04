@@ -70,6 +70,11 @@ map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
 map("n", "<leader>wd", "<C-W>c", { desc = "Delete Window", remap = true })
 
+------ plugins
+map("n", "<leader>pu", function()
+  vim.pack.update(nil, { force = true })
+end, { desc = "Update Plugins" })
+
 ------ format (conform, falling back to the LSP formatter)
 map({ "n", "x" }, "<leader>cf", function()
   local ok, conform = pcall(require, "conform")

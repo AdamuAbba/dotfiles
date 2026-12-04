@@ -41,3 +41,10 @@ source $ZSH/oh-my-zsh.sh
 source "$HOME/zshrc-config/fzf.zsh"
 #============================================ ghostty =============================================
 source "$HOME/zshrc-config/ghostty.zsh"
+#============================================ rex =================================================
+source "$HOME/zshrc-config/rex.zsh"
+#============================================ auto-reload =========================================
+source "$HOME/zshrc-config/auto-reload.zsh"
+
+#============================================ kache ===============================================
+source "$HOME/zshrc-config/kache.zsh"

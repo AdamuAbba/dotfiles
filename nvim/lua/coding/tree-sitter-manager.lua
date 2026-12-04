@@ -92,6 +92,7 @@ require("tree-sitter-manager").setup({
     "zsh",
     "html_tags",
     "http",
+    "hurl",
     "java",
     "javascript",
     "jsdoc",

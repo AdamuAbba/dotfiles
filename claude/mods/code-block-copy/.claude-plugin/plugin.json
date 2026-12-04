@@ -1,0 +1,5 @@
+{
+  "name": "code-block-copy",
+  "version": "0.1.0",
+  "description": "Draws each code block in a reply in its own frame with a Copy button; diffs and code copy with their fences, markdown copies as text"
+}

@@ -40,3 +40,9 @@
 	process = git-lfs filter-process
 [difftool "codediff"]
 	cmd = nvim \"$LOCAL\" \"$REMOTE\" +\"CodeDiff --exit-on-close file $LOCAL $REMOTE\"
+[hook "secret-scan"]
+  event = pre-commit
+  command = test -z \"$CLAUDECODE\" || ~/.config/scripts/git/secret-scan.sh staged
+[hook "secret-scan-push"]
+  event = pre-push
+  command = test -z \"$CLAUDECODE\" || ~/.config/scripts/git/secret-scan.sh push

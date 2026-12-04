@@ -1,26 +1,16 @@
-vim.pack.add({
-  "https://github.com/coder/claudecode.nvim",
-  "https://github.com/mr55p-dev/claude-tmux.nvim",
-})
+vim.pack.add({ "https://github.com/coder/claudecode.nvim" })
 
-local claude_tmux = require("claude-tmux")
-
-local terminal_config = {
-  split_side = "right",
-  split_width_percentage = 0.40,
-  auto_close = true,
-}
--- inside tmux, Claude runs in a tmux pane instead of a Neovim terminal
-if claude_tmux.is_available() then
-  terminal_config.provider = claude_tmux.setup({
-    toggle_key = "<C-j>",
-    split_size = 40,
-  })
-end
+local rex_terminal = require("ai.rex_terminal")
 
 require("claudecode").setup({
   focus_after_send = true,
-  terminal = terminal_config,
+  terminal = {
+    -- in Rex, Claude runs in a pane beside Neovim; elsewhere, in a Neovim terminal
+    provider = rex_terminal.is_available() and rex_terminal or "native",
+    split_side = "right",
+    split_width_percentage = 0.40,
+    auto_close = true,
+  },
   diff_opts = {
     layout = "unified",
     vertical_split = false,

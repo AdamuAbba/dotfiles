@@ -1,4 +1,6 @@
 {
   "diagnostics.disable": [],
-  "diagnostics.globals": ["vim", "hs", "spoon"]
+  "diagnostics.globals": ["vim", "hs", "spoon", "rex"],
+  "workspace.library": ["/opt/homebrew/share/nvim/runtime/lua"],
+  "workspace.checkThirdParty": false
 }

@@ -9,7 +9,6 @@ lint.linters_by_ft = {
   gitcommit = { "gitlint" },
   html = { "htmlhint" },
   kotlin = { "ktlint" },
-  lua = { "selene" },
   markdown = { "markdownlint-cli2" },
   python = { "ruff" },
   sh = { "shellcheck" },
@@ -25,12 +24,6 @@ markdownlint.args = vim.list_extend(
   { "--config", os.getenv("HOME") .. "/Documents/dotfiles/.markdownlint-cli2.jsonc" },
   markdownlint.args or {}
 )
-
------- selene only reads selene.toml (and the vim.yml it names) from its working directory,
------- so run it from the nearest folder above the buffer that has one
-lint.linters.selene = function()
-  return vim.tbl_extend("force", require("lint.linters.selene"), { cwd = vim.fs.root(0, "selene.toml") })
-end
 
 ------ lint on open, save and leaving insert mode; the debounce collapses a burst of events into one run
 local timer = vim.uv.new_timer()

@@ -1,6 +1,6 @@
 vim.pack.add({ "https://github.com/stevearc/oil.nvim" })
 
--- selene: allow(global_usage) -- the winbar's %!v:lua.get_oil_winbar() needs a global
+-- the winbar's %!v:lua.get_oil_winbar() needs a global
 function _G.get_oil_winbar()
   local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
   local dir = require("oil").get_current_dir(bufnr)

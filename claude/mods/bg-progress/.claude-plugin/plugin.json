@@ -1,0 +1,7 @@
+{
+  "name": "bg-progress",
+  "version": "0.1.0",
+  "description": "Progress bars, rate and ETA for background commands and subagents, above the prompt and in a side pane",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

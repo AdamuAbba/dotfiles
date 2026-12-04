@@ -37,7 +37,7 @@
         "ctrl+shift+-": "chat:undo",
         "ctrl+shift+_": "chat:undo",
         "ctrl+x ctrl+e": "chat:externalEditor",
-        "ctrl+g": "chat:externalEditor",
+        "ctrl+g": null,
         "ctrl+s": "chat:stash",
         "ctrl+v": "chat:imagePaste",
         "space": "voice:pushToTalk"

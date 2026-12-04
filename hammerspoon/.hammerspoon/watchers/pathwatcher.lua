@@ -21,7 +21,6 @@ obj.watch_paths = {
   "~/Documents/dotfiles/hammerspoon/",
   "~/.config/aerospace/",
   "~/.config/ghostty/",
-  "~/.config/neru/",
   "~/Documents/dotfiles/tmux/tmux.conf",
 }
 
@@ -57,16 +56,6 @@ function obj:start()
     :start()
   self.watchers[self.watch_paths[4]] = hs.pathwatcher
     .new(self.watch_paths[4], function()
-      local output, status = hs.execute("/opt/homebrew/bin/neru config reload")
-      if status then
-        utils:nerd_alert(string.format("Neru reloaded"))
-      else
-        utils:nerd_alert(string.format("Neru reload failed: %s", output))
-      end
-    end)
-    :start()
-  self.watchers[self.watch_paths[5]] = hs.pathwatcher
-    .new(self.watch_paths[5], function()
       local output, status = hs.execute(
         "/opt/homebrew/bin/tmux source-file /Users/abba/.config/tmux/tmux.conf && /opt/homebrew/bin/tmux display-message 'config reloaded'"
       )

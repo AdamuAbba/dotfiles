@@ -7,12 +7,17 @@ require("codediff").setup({
   explorer = {
     width = 30,
     view_mode = "tree",
+    auto_open_on_cursor = true,
+    line_stats = {
+      enabled = true,
+    },
   },
   history = {
     position = "bottom",
     view_mode = "tree",
   },
   diff = {
+    compact_sync_folds = true,
     gutter_signs = {
       insert_text = "＋",
       delete_text = "－",

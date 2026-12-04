@@ -1,0 +1,7 @@
+{
+  "render.presenter": "patched",
+  "render.fps": "60",
+  "telemetry.usage": "off",
+  "window.transparent": "on",
+  "tabs.scroll": "on"
+}

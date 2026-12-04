@@ -6,6 +6,7 @@ add_newline = true
 format = """
 $directory\
 $git_branch\
+${custom.merged}\
 $git_status\
 $git_state\
 $rust\
@@ -119,6 +120,14 @@ tag_symbol = "  "
 symbol = " "
 style = "fg:white bold bg:black"
 format = "[$symbol$branch]($style)"
+
+[custom.merged]
+command = "bash ~/.config/scripts/utils/branch-merged.sh"
+when = true
+require_repo = true
+shell = ["bash", "--noprofile", "--norc"]
+style = "fg:green bold bg:black"
+format = "([ \\[$output\\]]($style))"
 
 [git_status]
 format = "[$all_status]($style)"
