@@ -109,12 +109,20 @@ terminal-browser action --browser "$K" --tab "$T" -- eval 'document.querySelecto
 
 ## 6. Hand over
 
-Tell the user the page is a background tab in the session's browser (the Rex
-tab named "Browser", unless the session already had one), that the title and
-body are filled in, and which button to use: the arrow next to **Create pull
-request** opens **Create draft pull request**. Then stop. Once the user says
-the PR exists, read it with the `github` MCP server and give its number and
-link.
+In Rex, bring the page to the front and switch Rex to the browser's tab. Don't
+use `tb-focus.sh` here: it reloads the page, which would wipe a body filled in
+step 5.
+
+```sh
+terminal-browser action --browser "$K" --tab "$T" --follow -- get url
+W=$(terminal-browser ls --all --json | jq -r --arg key "$K" '.browsers[] | select(.key == $key) | .pane.tab')
+rex window focus "$W"
+```
+
+Tell the user the title and body are filled in, and which button to use: the
+arrow next to **Create pull request** opens **Create draft pull request**. Then
+stop. Once the user says the PR exists, read it with the `github` MCP server and
+give its number and link.
 
 ## Update an existing PR
 

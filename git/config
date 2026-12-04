@@ -27,7 +27,6 @@
   cmd = "nvim -d \"$LOCAL\" \"$REMOTE\" \"$MERGED\" -c 'wincmd w' -c 'wincmd J'"
 [commit]
 	gpgsign = true
-	signoff = true
   verbose = true
 [gpg]
   program = gpg
@@ -46,3 +45,6 @@
 [hook "secret-scan-push"]
   event = pre-push
   command = test -z \"$CLAUDECODE\" || ~/.config/scripts/git/secret-scan.sh push
+[hook "signoff"]
+  event = commit-msg
+  command = git interpret-trailers --in-place --if-exists addIfDifferent --trailer \"Signed-off-by: $(git config user.name) <$(git config user.email)>\"

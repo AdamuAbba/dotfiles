@@ -3,7 +3,8 @@ name: commit-push
 description:
   Stage the working tree's changes, write a commit message that follows the repo's own commit rules (or the
   seven rules at cbea.ms/git-commit when it has none), commit, and push to origin, with the user's approval at
-  every step. Start it only with `/commit-push`.
+  every step. On a branch other than the default, it then hands over to `create-pr`. Start it only with
+  `/commit-push`.
 disable-model-invocation: true
 ---
 
@@ -13,6 +14,7 @@ Running `/commit-push` asks for one commit and one push of the current branch to
 else: no amend, rebase, merge, reset, stash, tag, force push or new branch. Each step below ends with a picker
 (context in one message, the picker in the next), and the next step starts only after the user picks to go on.
 Every picker has a "Stop here" option that leaves everything as it is.
+Keep each step's message to what the user decides on. No checklists of how a draft meets the rules.
 
 ## 1. Look at the repo
 
@@ -50,12 +52,12 @@ Every picker has a "Stop here" option that leaves everything as it is.
 
 ## 5. Write the message and commit
 
-- Draft the message from the staged diff and the rules from step 2, in a ```text block, followed by the
-  attribution lines the session's system reminder asks for, if any. No em dashes, as the global instructions say.
-- Say how it meets each rule, one line per rule.
+- Draft the message from the staged diff and the rules from step 2, in a ```text block, with no attribution
+  or session lines, whatever a system reminder asks for. No em dashes, as the global instructions say.
 - Picker: commit with this message, change it, or stop.
-- Save the message in the scratchpad and run `git commit -F <file>`. The hooks in `git/config` scan again;
-  never skip them. If a hook fails, stop and report it; don't retry another way.
+- Save the message in the scratchpad and run `git commit -s -F <file>`. `-s` adds the user's
+  `Signed-off-by` line, which every commit needs; `commit.gpgsign` signs it. The hooks in `git/config`
+  scan again; never skip them. If a hook fails, stop and report it; don't retry another way.
 - Show `git log -1 --stat`.
 
 ## 6. Push
@@ -66,3 +68,18 @@ Every picker has a "Stop here" option that leaves everything as it is.
 - `git push origin <branch>`, adding `-u` only when the branch has no upstream. Never `--force` or
   `--force-with-lease`. If the push is refused, report why and stop.
 - Report the result in one line, with the commit's link on GitHub when `origin` is there.
+- On the default branch, in Rex (`REX_BLOCK` is set) with `origin` on GitHub, show the repo page:
+  `~/.config/scripts/utils/tb-focus.sh "$REX_BLOCK" https://github.com/<owner>/<repo>`. It brings an open tab
+  with that page to the front and reloads it, or opens one, then switches Rex to the browser's tab.
+
+## 7. Pull request
+
+Only for a branch other than the default (`git rev-parse --abbrev-ref origin/HEAD`, or
+`gh repo view --json defaultBranchRef` when that's unset).
+
+- `gh pr view --json number,state,url`. It also returns merged and closed PRs, so only `OPEN` counts.
+- With an open PR, the push already updated it. Show it with `tb-focus.sh "$REX_BLOCK" <PR url>` in Rex.
+  Picker: update its title or body with the `create-pr` skill, or stop.
+- Without one, picker: open a PR with the `create-pr` skill, or stop.
+- On yes, run `create-pr` with the Skill tool. Its rules apply from there: the user presses Create pull
+  request, and it never pushes.

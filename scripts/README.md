@@ -38,6 +38,9 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 - `tb-open.sh`: opens a page as a background tab in a Rex session's
   terminal-browser, starting one in a Rex tab named "Browser" if the session has
   none, and prints the browser key and tab id
+- `tb-focus.sh`: shows a page in a Rex session's terminal-browser and switches
+  Rex to it, reloading the tab if the page is already open, otherwise opening it
+  with `tb-open.sh`
 - `tb-close.sh`: closes one terminal-browser tab, or the browser's Rex tab when
   it is the last one
 - `rex-keymap-sheet.sh`: the key bindings sheet that `ctrl+g ?` opens in Rex
