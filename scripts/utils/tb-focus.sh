@@ -32,5 +32,5 @@ else
   terminal-browser action --browser "$key" --tab "$tab" --follow -- get url >/dev/null
 fi
 window=$(terminal-browser ls --all --json | jq -r --arg key "$key" '.browsers[] | select(.key == $key) | .pane.tab')
-rex window focus -s "$session" "$window" >/dev/null || { error "couldn't focus the Browser tab"; exit 1; }
+"$SCRIPT_DIR/rex-goto-window.sh" "$session" "$window" || exit 1
 echo "$key $tab"

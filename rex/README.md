@@ -46,6 +46,15 @@ rex config reload
    `claude/settings.json`) are already in this repo, so it should report both as
    current.
 
+6. Install leaf and add it to Rex. `leaf rex install` writes its plugin to
+   `rex/plugins/leaf/` (ignored by git), and `init.lua` loads it once it's
+   there. Homebrew core has an unrelated `leaf`, so install it by its tap:
+
+   ```bash
+   brew install deepanshumishraa/tap/leaf
+   leaf rex install
+   ```
+
 ## Updating Rex
 
 An app update puts its new server next to the running one, but the old server

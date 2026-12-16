@@ -4,12 +4,12 @@
 ---@diagnostic disable: undefined-field
 
 ---@type Wezterm
-local wezterm = require "wezterm"
+local wezterm = require("wezterm")
 
 -- Large window on startup
 wezterm.on("gui-startup", function(_)
   local screen = wezterm.gui.screens().active
-  local _, _, window = wezterm.mux.spawn_window {}
+  local _, _, window = wezterm.mux.spawn_window({})
   local gui_window = window:gui_window()
 
   local width = screen.width * 0.98

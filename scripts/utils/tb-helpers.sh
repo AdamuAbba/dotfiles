@@ -21,7 +21,7 @@ tb_start_with_tabs() {
   url=$(jq -r '.[0].url' <<<"$tabs")
   # exec replaces the shell, so quitting the browser closes the pane as it did before
   printf -v command 'exec terminal-browser %q' "$url"
-  rex send -s "$session" -b "$block" "$command" && rex send-key -s "$session" -b "$block" enter || return 1
+  rex send --submit -s "$session" -b "$block" "$command" || return 1
   # Browsers that start together each start a daemon of their own in a separate
   # profile, so all but one lose their cookies and logins. Waiting for each one to
   # come up before the caller starts the next avoids that.

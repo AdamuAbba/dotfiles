@@ -55,6 +55,13 @@ if ! git rev-parse --verify --quiet "$base^{commit}" >/dev/null; then
   exit 1
 fi
 
-info "Diffing $(git branch --show-current) against its merge base with $base"
 cd "$(git rev-parse --show-toplevel)"
+merge_base=$(git merge-base "$base" HEAD)
+# Committed, staged and unstaged changes since the merge base, plus new files git doesn't ignore
+if git diff --quiet "$merge_base" && [ -z "$(git ls-files --others --exclude-standard | head -1)" ]; then
+  info "No changes on $(git branch --show-current) since its merge base with $base"
+  exit 0
+fi
+
+info "Diffing $(git branch --show-current) against its merge base with $base"
 exec nvim -c "CodeDiff $base..."

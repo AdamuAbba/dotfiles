@@ -22,26 +22,26 @@ obj.license = "MIT - https://opensource.org/licenses/MIT"
 --- Parameters:
 ---  * None
 function obj:start()
-	obj:stop() -- stop existing watcher if any
-	local function watcher_function()
-		local path = os.getenv("HOME") .. "/.workspace_mode"
-		local mode = (#hs.screen.allScreens() > 1) and "desktop" or "laptop"
-		local file = io.open(path, "w")
-		if file then
-			file:write(mode)
-			file:close()
-		end
-		-- os.execute("/usr/bin/env" .. " " .. utils.SCRIPTS .. "/sketchybar/reload.sh")
-	end
+  obj:stop() -- stop existing watcher if any
+  local function watcher_function()
+    local path = os.getenv("HOME") .. "/.workspace_mode"
+    local mode = (#hs.screen.allScreens() > 1) and "desktop" or "laptop"
+    local file = io.open(path, "w")
+    if file then
+      file:write(mode)
+      file:close()
+    end
+    -- os.execute("/usr/bin/env" .. " " .. utils.SCRIPTS .. "/sketchybar/reload.sh")
+  end
 
-	self.watcher = hs.screen.watcher.new(watcher_function):start()
-	return self
+  self.watcher = hs.screen.watcher.new(watcher_function):start()
+  return self
 end
 
 function obj:stop()
-	if self.watcher then
-		self.watcher:stop()
-		self.watcher = nil
-	end
+  if self.watcher then
+    self.watcher:stop()
+    self.watcher = nil
+  end
 end
 return obj

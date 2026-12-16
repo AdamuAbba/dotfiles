@@ -1,0 +1,7 @@
+# Third-party Hammerspoon Spoons, kept as their authors ship them
+hammerspoon/.hammerspoon/Spoons/
+# Written by their apps, which would undo any reformatting
+karabiner/
+glab-cli/config.yml
+# Written by `rex skill setup`; reformatting it would make Rex report it as outdated
+claude/skills/rex/

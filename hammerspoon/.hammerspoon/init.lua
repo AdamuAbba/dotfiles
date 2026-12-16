@@ -5,7 +5,7 @@ hs.loadSpoon("SpoonInstall")
 local KSheet = hs.loadSpoon("KSheet")
 KSheet:init()
 KSheet:bindHotkeys({
-  hide = { {"ctrl"}, "[" },
+  hide = { { "ctrl" }, "[" },
 })
 
 -- downloaded and modified from https://github.com/FryJay/MenuHammer

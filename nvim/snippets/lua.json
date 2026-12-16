@@ -1,1 +1,36 @@
-{"Comment Divider":{"description":"Insert a comment divider","prefix":"comment","body":["-- ------------------------------","-- ${1:Comment goes here}","-- ------------------------------"]},"Add separator":{"body":"--============================================= $0 =============================================","prefix":";divider"},"Lua Function Documentation":{"description":"Generate documentation for a Lua function","prefix":"docf","body":["-- Function: ${1:function_name}","-- -------------------------","-- Description:","--   ${2:Description of the function}","-- Parameters:","--   ${3:parameter_1} - ${4:Description of parameter 1}","-- Returns:","--   ${5:Description of what the function returns}","-- Usage:","--   ${6:enter usage}","","function ${1:function_name}()","    ${7-- Function logic goes here}","end",""]}}
+{
+  "Comment Divider": {
+    "description": "Insert a comment divider",
+    "prefix": "comment",
+    "body": [
+      "-- ------------------------------",
+      "-- ${1:Comment goes here}",
+      "-- ------------------------------"
+    ]
+  },
+  "Add separator": {
+    "body": "--============================================= $0 =============================================",
+    "prefix": ";divider"
+  },
+  "Lua Function Documentation": {
+    "description": "Generate documentation for a Lua function",
+    "prefix": "docf",
+    "body": [
+      "-- Function: ${1:function_name}",
+      "-- -------------------------",
+      "-- Description:",
+      "--   ${2:Description of the function}",
+      "-- Parameters:",
+      "--   ${3:parameter_1} - ${4:Description of parameter 1}",
+      "-- Returns:",
+      "--   ${5:Description of what the function returns}",
+      "-- Usage:",
+      "--   ${6:enter usage}",
+      "",
+      "function ${1:function_name}()",
+      "    ${7-- Function logic goes here}",
+      "end",
+      ""
+    ]
+  }
+}

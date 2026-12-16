@@ -3,11 +3,43 @@
 # with the Rex app's Settings, which Rex keeps only in its macOS preferences.
 
 if command -v brew >/dev/null 2>&1; then
-  brew bundle dump --file=homebrew/Brewfile --force
+  # Real cargo first: brew runs cargo with its own PATH, where kache's cargo shim
+  # can't find the cargo it wraps and `brew bundle dump` fails.
+  PATH="$HOME/.cargo/bin:$PATH" brew bundle dump --file=homebrew/Brewfile --force
   git add homebrew/Brewfile
 fi
 
 if [ -x scripts/utils/rex-settings.sh ] && defaults read com.superlogical.rex >/dev/null 2>&1; then
   REX_SETTINGS_FILE=rex/settings.plist scripts/utils/rex-settings.sh export >/dev/null
   git add rex/settings.plist
+fi
+
+# Move the CI tool pins to the Homebrew versions the checks below use.
+if [ -x scripts/utils/lint-pins.sh ]; then
+  before=$(cksum < .github/workflows/lint.yml)
+  scripts/utils/lint-pins.sh
+  [ "$(cksum < .github/workflows/lint.yml)" = "$before" ] || git add .github/workflows/lint.yml
+fi
+
+# Lint the staged files with the checks .github/workflows/lint.yml runs, so a
+# problem stops the commit instead of failing CI after the push. A tool that
+# isn't installed is skipped; CI still runs it.
+status=0
+lint_staged() { # lint_staged "<pathspecs>" tool args...
+  pathspecs=$1
+  shift
+  if ! command -v "$1" >/dev/null 2>&1; then
+    echo "pre-commit: $1 is not installed, skipping it" >&2
+    return 0
+  fi
+  # shellcheck disable=SC2086 # the pathspecs are meant to split
+  git diff --cached --name-only --diff-filter=ACMR -z -- $pathspecs | xargs -0 -r "$@" || status=1
+}
+lint_staged "*.md *.json *.jsonc *.yml *.yaml" prettier --check --log-level warn
+lint_staged "*.md" markdownlint-cli2
+lint_staged "*.lua" stylua --check --respect-ignores
+lint_staged "*.sh .githooks/pre-commit" shellcheck -S warning
+if [ "$status" -ne 0 ]; then
+  echo "pre-commit: fix the problems above (prettier --write, stylua), or commit with --no-verify" >&2
+  exit 1
 fi

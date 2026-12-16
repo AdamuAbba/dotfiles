@@ -548,6 +548,8 @@
 	<string>custom-F13C267E-EC79-40BB-95B6-8C39745783FD</string>
 	<key>Workspace.darkUsesExtendedThemePalette</key>
 	<true/>
+	<key>Workspace.experiments.isAdvancedAppearanceEnabled</key>
+	<false/>
 	<key>Workspace.experiments.usesNewQuickSwitcher</key>
 	<true/>
 	<key>Workspace.focusFollowsMouse</key>
@@ -612,6 +614,8 @@
 	<real>0.0</real>
 	<key>Workspace.terminalSmoothScrolling</key>
 	<true/>
+	<key>Workspace.usesAdvancedCustomization</key>
+	<false/>
 	<key>Workspace.usesGestures</key>
 	<false/>
 	<key>Workspace.usesPaneGlass</key>

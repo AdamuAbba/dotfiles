@@ -41,8 +41,18 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 - `tb-focus.sh`: shows a page in a Rex session's terminal-browser and switches
   Rex to it, reloading the tab if the page is already open, otherwise opening it
   with `tb-open.sh`
+- `tb-github-tab.sh`: gets a terminal-browser tab for a GitHub URL, reloading a
+  tab already on that page or loading it in a tab on the same repo before
+  opening a new one, and never touching a tab with a typed draft. Prints the
+  browser key, tab id and `reused`, `navigated` or `new`
+- `rex-goto-window.sh`: switches the Rex app's screen to a tab of a session with
+  `client.tab.goto`, since `rex window focus` only changes the server's active
+  window
 - `tb-close.sh`: closes one terminal-browser tab, or the browser's Rex tab when
   it is the last one
+- `lint-pins.sh`: moves the tool versions pinned in `.github/workflows/lint.yml`
+  to the installed Homebrew ones, after checking CI can get them; the pre-commit
+  hook runs it
 - `rex-keymap-sheet.sh`: the key bindings sheet that `ctrl+g ?` opens in Rex
 - `rex-settings.sh` (alias `rex-settings`): saves the Rex app's Settings to
   `rex/settings.plist` (`export`) and applies them on another Mac (`import`,
@@ -81,7 +91,10 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 
 - `run-prompt.sh` (alias `run-prompt`): runs a prompt from `ai/presets/`
 - `claude-session-delete.sh` (alias `ccrm`): picks Claude Code session
-  transcripts in fzf and deletes them
+  transcripts in fzf and deletes them with their subagent folders. Headless
+  `claude -p` runs are hidden unless you pass `--all`. In Rex it opens in a
+  floating pane. Mark several with tab (ctrl-a marks all, ctrl-d clears) and
+  press enter to delete them together
 
 ## mac-os
 

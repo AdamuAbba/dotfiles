@@ -1,6 +1,6 @@
 ---@module "events.update-status"
 ---@diagnostic disable: undefined-field
-local wezterm = require "wezterm"
+local wezterm = require("wezterm")
 
 local function center_window_once(window)
   wezterm.GLOBAL.windows_centered = wezterm.GLOBAL.windows_centered or {}

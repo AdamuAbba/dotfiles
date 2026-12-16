@@ -63,7 +63,7 @@ fail_if_exists() {
 }
 
 checked_out_at() {
-  git worktree list --porcelain | grep -qxF "worktree $1"
+  grep -qxF "worktree $1" < <(git worktree list --porcelain)
 }
 
 #-- matches my session names, such as rust-payjoin::feat-cut-through. The repo part comes
@@ -95,7 +95,7 @@ open_review_session() {
     info "Creating Rex session ${name}..."
     #-- Claude needs ~/.zshrc for GITHUB_TOKEN (the github MCP server), which Rex's login shell skips.
     #-- Rex servers from preview.14 on read it with --interactive; older ones need zsh -ic instead.
-    if rex new --help 2>/dev/null | grep -q -- '--interactive'; then
+    if grep -q -- '--interactive' < <(rex new --help 2>/dev/null); then
       launch=(--interactive -- claude "/pr-review ${pr_number}")
     else
       launch=(-- zsh -ic 'exec claude "$@"' zsh "/pr-review ${pr_number}")

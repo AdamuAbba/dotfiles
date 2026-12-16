@@ -1,7 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/v0.22.1/schema/markdownlint-cli2-config-schema.json",
+  "config": {
+    // Prettier wraps prose at 80 columns; long code and URLs can't wrap
+    "MD013": false
+  },
   "ignores": [
     "CHANGELOG.md",
+    // written by `rex skill setup`
+    "claude/skills/rex/**",
     "/Users/abba/.local/state/nvim/**"
   ]
 }

@@ -62,7 +62,7 @@ worktree_path_for() {
 }
 
 checked_out_at() {
-  git worktree list --porcelain | grep -qxF "worktree $1"
+  grep -qxF "worktree $1" < <(git worktree list --porcelain)
 }
 
 #-- matches my session names, such as p2poolv2::issue-474-cookie-rpc-auth. The repo part comes
@@ -99,7 +99,7 @@ Then make a visual explanation of the issue with the visual-explainer:generate-w
 in a background terminal-browser tab, as my global instructions describe."
     #-- Claude needs ~/.zshrc for GITHUB_TOKEN (the github MCP server), which Rex's login shell skips.
     #-- Rex servers from preview.14 on read it with --interactive; older ones need zsh -ic instead.
-    if rex new --help 2>/dev/null | grep -q -- '--interactive'; then
+    if grep -q -- '--interactive' < <(rex new --help 2>/dev/null); then
       launch=(--interactive -- claude "$prompt")
     else
       launch=(-- zsh -ic 'exec claude "$@"' zsh "$prompt")
@@ -124,7 +124,19 @@ main() {
   repo="$(gh repo view "$(git remote get-url "$remote")" --json nameWithOwner --jq .nameWithOwner)"
 
   info "Looking up issue #${issue_number} in ${repo}..."
-  issue_json="$(gh issue view "$issue_number" -R "$repo" --json title,url)"
+  # gh's errors go to a file of their own, so a notice on stderr can't end up in the JSON
+  local lookup_error
+  lookup_error="$(mktemp)"
+  if ! issue_json="$(gh issue view "$issue_number" -R "$repo" --json title,url 2>"$lookup_error")"; then
+    if grep -q 'Could not resolve' "$lookup_error"; then
+      error "${repo} has no issue #${issue_number}. Run giw from a checkout of the repo the issue is in."
+    else
+      error "Couldn't look up issue #${issue_number} in ${repo}: $(cat "$lookup_error")"
+    fi
+    rm -f "$lookup_error"
+    exit 1
+  fi
+  rm -f "$lookup_error"
   title="$(jq -r .title <<<"$issue_json")"
   issue_url="$(jq -r .url <<<"$issue_json")"
   info "Issue #${issue_number}: ${title}"

@@ -18,3 +18,16 @@ for name, command in pairs({
     detect = true,
   })
 end
+
+-- >>> leaf >>>
+-- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
+-- plugin: f49552ee7f638a32
+-- Loaded only when the plugin is there, so a new Mac without leaf still loads this file.
+local leaf_plugin = "/Users/abba/.config/rex/plugins/leaf/init.lua"
+local leaf_file = io.open(leaf_plugin, "r")
+if leaf_file then
+  leaf_file:close()
+  dofile(leaf_plugin).setup({ bin = { "/opt/homebrew/bin/leaf" } })
+end
+-- open: idle classic simulator
+-- <<< leaf <<<

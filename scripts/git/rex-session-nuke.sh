@@ -42,9 +42,20 @@ unsaved_work() {
   # are on GitHub; they are safe if the remote advertises the branch's tip
   head="$(git rev-parse "$branch")"
   for remote in $(git remote); do
-    git ls-remote "$remote" 2>/dev/null | grep -q "^$head" && return 0
+    grep -q "^$head" < <(git ls-remote "$remote" 2>/dev/null) && return 0
   done
   printf 'Commits on %s that are on no remote:\n%s\n' "$branch" "$lost"
+}
+
+# Lists handoff docs saved inside the worktree, which removing it would delete.
+# They belong in the main checkout's .handoff/ (the handoff skill puts them there)
+handoff_docs_in() {
+  local worktree="$1" file
+  [ -d "$worktree/.handoff" ] && find "$worktree/.handoff" -type f
+  for file in "$worktree"/HANDOFF*.md; do
+    [ -e "$file" ] && echo "$file"
+  done
+  return 0
 }
 
 kill_rex_session() {
@@ -73,7 +84,7 @@ main() {
     exit 1
   fi
 
-  local git_dir common_dir worktree main_repo branch unsaved answer dir
+  local git_dir common_dir worktree main_repo branch unsaved handoff answer dir
   local claude_dirs=()
   if git_dir="$(git rev-parse --absolute-git-dir 2>/dev/null)" &&
     common_dir="$(git rev-parse --path-format=absolute --git-common-dir)" &&
@@ -86,6 +97,15 @@ main() {
     if [ -n "$unsaved" ]; then
       warning "Deleting $worktree loses this:"
       echo "$unsaved"
+      read -r -p "Delete it anyway? [y/N] " answer
+      [[ "$answer" =~ ^[Yy]$ ]] || { info "Nothing deleted."; exit 1; }
+    fi
+
+    handoff="$(handoff_docs_in "$worktree")"
+    if [ -n "$handoff" ]; then
+      warning "A handoff doc is inside $worktree, so removing it deletes the doc too:"
+      echo "$handoff"
+      info "Move it to $main_repo/.handoff/ to keep it."
       read -r -p "Delete it anyway? [y/N] " answer
       [[ "$answer" =~ ^[Yy]$ ]] || { info "Nothing deleted."; exit 1; }
     fi

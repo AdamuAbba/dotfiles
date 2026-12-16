@@ -17,6 +17,12 @@ DRACULA_WHITE="#ffffff"
 PROJECTS_DIR="${CLAUDE_PROJECTS_DIR:-$HOME/.claude/projects}"
 CURRENT_ID="${CLAUDE_CODE_SESSION_ID:-}"
 DRY_RUN=0
+SHOW_ALL=0
+IN_POPUP=0
+
+# A popup started by Rex gets the login shell's environment, not zsh's, so
+# point fzf at the shared options file the way tmux/scripts/session-picker.sh does.
+export FZF_DEFAULT_OPTS_FILE="${FZF_DEFAULT_OPTS_FILE:-$HOME/.config/fzf/fzfrc}"
 
 # Terminal width, read from the controlling tty so it stays correct even when
 # the script's own stdout is captured in a command substitution. Falls back to a
@@ -61,14 +67,23 @@ session_cwd() {
     head -n 300 "$1" 2>/dev/null | jq -rs '[.[] | .cwd // empty] | first // "?"' 2>/dev/null || printf '?'
 }
 
+# `claude -p` runs (scripts, tests, other tools) are recorded with the
+# "sdk-cli" entrypoint. They are hidden unless --all is passed.
+is_headless() {
+    grep -q '"entrypoint":"sdk-cli"' < <(head -n 20 "$1" 2>/dev/null)
+}
+
 # One row per session, newest first: display columns followed by the transcript
-# path as a hidden trailing field for fzf to hand back.
+# path as a hidden trailing field for fzf to hand back. Only transcripts sitting
+# directly in a project folder are sessions: subagent transcripts live deeper,
+# under <session-uuid>/subagents/, and belong to their parent session.
 build_index() {
-    find "$PROJECTS_DIR" -type f -name '*.jsonl' -print0 |
+    find "$PROJECTS_DIR" -mindepth 2 -maxdepth 2 -type f -name '*.jsonl' -print0 |
         while IFS= read -r -d '' file; do
             local id mtime title branch proj
             id="$(basename "$file" .jsonl)"
             [ "$id" = "$CURRENT_ID" ] && continue
+            [ "$SHOW_ALL" -eq 0 ] && is_headless "$file" && continue
             { read -r title; read -r branch; } < <(session_meta "$file")
             [ -n "$title" ] || title="$(first_prompt "$file")"
             [ -n "$title" ] || title="(untitled)"
@@ -85,31 +100,76 @@ build_index() {
         done | sort -t$'\t' -k1,1 -k2,2nr | cut -f3-
 }
 
+# Styled like the branch picker in scripts/git/delete-branch.sh. Marked rows get
+# a red background so it is clear what enter will delete.
 select_sessions() {
     printf '%s\n' "$1" |
         fzf --multi \
             --delimiter=$'\t' --with-nth=1 \
+            --height=100% \
+            --margin=1,2 \
             --info=hidden \
-            --no-separator \
-            --prompt='' \
+            --padding=0,0,0,1.5% \
+            --border=rounded \
+            --border-label=" Delete Claude sessions " \
+            --border-label-pos=3 \
+            --list-border=none \
+            --input-border \
+            --prompt=' ' \
             --pointer='>' \
+            --gutter=' ' \
+            --marker='*' \
+            --footer='tab: mark  ctrl-a: all  ctrl-d: none  enter: delete' \
+            --footer-border=none \
+            --bind='ctrl-a:select-all,ctrl-d:deselect-all' \
+            --color=label:bold:"$DRACULA_WHITE" \
+            --color=border:bold:"$DRACULA_WHITE" \
+            --color=input-border:"$DRACULA_WHITE",input-label:"$DRACULA_WHITE" \
             --color=bg+:"$DRACULA_GREEN",fg+:"$DRACULA_WHITE" \
-            --color=label:bold:"$DRACULA_WHITE" |
+            --color="selected-bg:#5c2b2b,selected-fg:$DRACULA_WHITE,marker:#ff5555" |
         cut -f2
 }
 
+# Inside Rex, run the picker in a floating pane over the current tab, the way
+# delete-branch.sh uses a tmux popup. The pane runs this script again with
+# --in-popup and closes when it exits. Rex's CLI has no float option, so this
+# goes through its Lua API, like the ctrl+g>f scratch shell in rex/keys.lua.
+open_rex_popup() {
+    local args
+    args="$(jq -cn --arg script "$SCRIPT_DIR/$(basename "$0")" --arg cwd "$PWD" \
+        '{command: (["/bin/bash", $script, "--in-popup"] + $ARGS.positional), cwd: $cwd}' --args "$@")"
+    rex "do" -e '
+        local _, err = rex.session.new_layer({
+            layout = rex.layout.block({
+                flavor = "com.superlogical.terminal.shell",
+                options = { command = rex.args.command, cwd = rex.args.cwd },
+            }),
+            bounds = { 0.15, 0.15, 0.7, 0.7 },
+            focus = true,
+        })
+        if err ~= nil then error(err, 0) end
+    ' --args "$args" >/dev/null
+}
+
+# A session can also have a <session-uuid>/ folder beside its transcript
+# (subagent transcripts, saved tool output). It goes with the transcript.
 remove_sessions() {
+    local file targets=()
+    for file in "$@"; do
+        targets+=("$file")
+        [ -d "${file%.jsonl}" ] && targets+=("${file%.jsonl}")
+    done
     if command -v trash >/dev/null 2>&1; then
-        trash "$@"
+        trash "${targets[@]}"
         success "Moved $# session(s) to Trash"
     else
-        rm -- "$@"
+        rm -rf -- "${targets[@]}"
         success "Deleted $# session(s)"
     fi
 }
 
 main() {
-    local tool index line reply
+    local tool index line reply arg
     local picked=()
 
     # Fixed columns consume 44 chars (project + branch); fzf's pointer and
@@ -117,8 +177,17 @@ main() {
     TITLE_WIDTH=$(($(term_width) - 50))
     [ "$TITLE_WIDTH" -ge 24 ] || TITLE_WIDTH=24
 
-    if [ "${1:-}" = "--dry-run" ] || [ "${1:-}" = "-n" ]; then
-        DRY_RUN=1
+    for arg in "$@"; do
+        case "$arg" in
+            -n | --dry-run) DRY_RUN=1 ;;
+            -a | --all) SHOW_ALL=1 ;;
+            --in-popup) IN_POPUP=1 ;;
+        esac
+    done
+
+    if [ "$IN_POPUP" -eq 0 ] && [ -n "${REX_BLOCK:-}" ] && command -v rex >/dev/null 2>&1; then
+        open_rex_popup "$@"
+        exit 0
     fi
 
     for tool in fzf jq; do
@@ -161,6 +230,9 @@ main() {
         [yY]) remove_sessions "${picked[@]}" ;;
         *) info "Aborted" ;;
     esac
+
+    # Leave the result on screen for a moment before the popup closes.
+    [ "$IN_POPUP" -eq 0 ] || sleep 1.5
 }
 
 main "$@"

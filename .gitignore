@@ -15,6 +15,10 @@ claude/global-instructions.md
 # link into the versioned Homebrew folder, made by terminal-browser setup
 claude/skills/terminal-browser
 
+#============================================= Rex =============================================
+# written by `leaf rex install`; rex/init.lua loads it only when it is there
+rex/plugins/
+
 #============================================= TMUX =============================================
 tmux/plugins/
 

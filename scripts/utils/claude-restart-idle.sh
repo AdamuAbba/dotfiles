@@ -84,12 +84,12 @@ for file in "$dir"/*.json; do
     continue
   fi
 
-  rex send -s "$rex_session" -b "$block" "/exit" && rex send-key -s "$rex_session" -b "$block" enter
+  rex send --submit -s "$rex_session" -b "$block" "/exit"
   if ! wait_for_foreground "$rex_session" "$block" 15 'zsh|bash|sh|fish'; then
     error "$name: Claude didn't exit within 15 seconds"
     continue
   fi
-  rex send -s "$rex_session" -b "$block" "$command" && rex send-key -s "$rex_session" -b "$block" enter
+  rex send --submit -s "$rex_session" -b "$block" "$command"
   if wait_for_foreground "$rex_session" "$block" 15 claude; then
     success "$name: restarted"
   else

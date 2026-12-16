@@ -40,7 +40,9 @@ and the zsh completions expect it there.
    ```
 
 5. Turn on the git hook that keeps `homebrew/Brewfile` and `rex/settings.plist`
-   in sync:
+   in sync and lints the staged files with Prettier, markdownlint, StyLua and
+   shellcheck (all in the Brewfile). `.github/workflows/lint.yml` runs the same
+   checks on GitHub:
 
    ```bash
    git config core.hooksPath .githooks
