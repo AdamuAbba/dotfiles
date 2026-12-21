@@ -39,7 +39,9 @@ lint_staged "*.md *.json *.jsonc *.yml *.yaml" prettier --check --log-level warn
 lint_staged "*.md" markdownlint-cli2
 lint_staged "*.lua" stylua --check --respect-ignores
 lint_staged "*.sh .githooks/pre-commit" shellcheck -S warning
+lint_staged "*.py" ruff check
+lint_staged "*.py" ruff format --check
 if [ "$status" -ne 0 ]; then
-  echo "pre-commit: fix the problems above (prettier --write, stylua), or commit with --no-verify" >&2
+  echo "pre-commit: fix the problems above (prettier --write, stylua, ruff format), or commit with --no-verify" >&2
   exit 1
 fi

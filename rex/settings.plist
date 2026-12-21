@@ -9,7 +9,7 @@
 	<key>Workspace.activityGroupingResetToPriority</key>
 	<true/>
 	<key>Workspace.animationStyle</key>
-	<string>snappy</string>
+	<string>natural</string>
 	<key>Workspace.appearance</key>
 	<string>dark</string>
 	<key>Workspace.cursorShader</key>
@@ -592,7 +592,11 @@
 	<string>horizontal</string>
 	<key>Workspace.tabsFillAvailableSpace</key>
 	<false/>
+	<key>Workspace.terminalBoldBrightColors</key>
+	<string>always</string>
 	<key>Workspace.terminalCopyOnSelect</key>
+	<true/>
+	<key>Workspace.terminalCursorRounded</key>
 	<true/>
 	<key>Workspace.terminalCursorStyle</key>
 	<string>bar</string>
@@ -612,6 +616,8 @@
 	<real>5.0</real>
 	<key>Workspace.terminalPaddingY</key>
 	<real>0.0</real>
+	<key>Workspace.terminalSmoothCursorMovement</key>
+	<true/>
 	<key>Workspace.terminalSmoothScrolling</key>
 	<true/>
 	<key>Workspace.usesAdvancedCustomization</key>

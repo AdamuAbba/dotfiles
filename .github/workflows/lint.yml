@@ -12,11 +12,18 @@ permissions:
 # The pre-commit hook moves these to the Homebrew versions it lints with
 # (scripts/utils/lint-pins.sh), so the hook and CI stay on the same versions.
 env:
-  PRETTIER_VERSION: 3.10.2
-  MARKDOWNLINT_CLI2_VERSION: 0.24.2
-  STYLUA_VERSION: 2.6.0
+  PRETTIER_VERSION: 3.10.3
+  MARKDOWNLINT_CLI2_VERSION: 0.25.0
+  STYLUA_VERSION: 2.7.0
+  RUFF_VERSION: 0.17.8
   SHELLCHECK_VERSION: 0.12.0
   SHELLCHECK_SHA256: 28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
+
+# An explicit bash adds pipefail, so a failing `git ls-files` fails the step
+# instead of handing xargs an empty list.
+defaults:
+  run:
+    shell: bash
 
 jobs:
   prettier:
@@ -65,3 +72,16 @@ jobs:
       - run:
           git ls-files -z '*.sh' .githooks/pre-commit | xargs -0 shellcheck -S
           warning
+
+  # Only tracked .py files: given the whole repo, ruff also formats the Python
+  # snippets inside the Markdown files.
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run:
+          git ls-files -z '*.py' | xargs -0 -r pipx run "ruff==$RUFF_VERSION"
+          check
+      - run:
+          git ls-files -z '*.py' | xargs -0 -r pipx run "ruff==$RUFF_VERSION"
+          format --check
