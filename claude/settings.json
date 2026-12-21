@@ -138,19 +138,22 @@
       "source": {
         "source": "github",
         "repo": "anthropics/claude-plugins-official"
-      }
+      },
+      "autoUpdate": true
     },
     "prismantis": {
       "source": {
         "source": "github",
         "repo": "NahumLitvin/prismantis"
-      }
+      },
+      "autoUpdate": true
     },
     "visual-explainer-marketplace": {
       "source": {
         "source": "github",
         "repo": "nicobailon/visual-explainer"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "spinnerTipsEnabled": false,
@@ -190,6 +193,7 @@
   "remoteControlAtStartup": true,
   "autoMode": {
     "environment": [
+      "$defaults",
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
@@ -213,6 +217,7 @@
       "### User-specific",
       "**Primary use of Claude Code**: personal/hobby writing and Bitcoin/Lightning open-source learning notes (this repo is a Markdown knowledge base with companion Rust demo apps; no production code or infra)",
       "**Trusted repo**: /Users/abba/Documents/open-source-notes (github.com/AdamuAbba/open-source-notes, public) — only this repo's own work (articles, companion Rust apps) belongs here; content ported from elsewhere is not its own work",
+      "**Trusted repo**: /Users/abba/Documents/dotfiles (github.com/AdamuAbba/dotfiles), the user's own macOS dotfiles",
       "**Org-specific CLIs**: None configured",
       "Routine Bitcoin/Lightning tooling observed in this project's usage (nigiri, bdk-cli, payjoin-cli, rustup, cargo) are personal dev-environment tools, not org-specific CLIs"
     ]
