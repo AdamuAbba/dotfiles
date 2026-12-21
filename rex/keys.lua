@@ -75,7 +75,7 @@ end
 rex.action({
   name = "float_term",
   title = "Toggle Floating Terminal",
-  run = function()
+  run = function(ctx)
     local blocks = check(rex.session.list_blocks({})).blocks
     local here, scratch
     for _, b in ipairs(blocks) do
