@@ -66,12 +66,12 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 
 ## git
 
-- `pr-worktree.sh` (alias `gprw`): checks a GitHub PR out into a worktree next
-  to the repo, then opens a Rex session for it running `/pr-review`
-- `issue-worktree.sh` (alias `giw`): starts a branch and worktree for a GitHub
-  issue (`giw <number> [name]`), then opens a Rex session where Claude explains
-  the issue and draws it with visual-explainer, next to the issue's page in
-  terminal-browser
+- `worktree.sh` (alias `gw`): makes a worktree next to the repo and opens a Rex
+  session for it. `gw <number> [name]` looks the number up on GitHub: for an
+  issue it starts a branch where Claude explains the issue and draws it with
+  visual-explainer, next to the issue's page in terminal-browser; for a PR it
+  checks the PR out and runs `/pr-review`. `gw <branch>` reuses or starts that
+  branch and opens Claude with no prompt
 - `view-diff.sh` (alias `view-diff`): opens the current branch's changes in
   Neovim with codediff, from its merge base with upstream's default branch (or
   origin's, without an `upstream` remote) to the working tree, so language

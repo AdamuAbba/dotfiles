@@ -64,8 +64,8 @@ write. Mark optional items and say who decides them.
 ## Setting up
 
 The base branch, the command that makes the worktree
-(`issue-worktree.sh <issue> <name>` or `pr-worktree.sh <pr>`), and the memories
-to delete when the follow-up merges.
+(`worktree.sh <issue> <name>`, `worktree.sh <pr>` or `worktree.sh <branch>`),
+and the memories to delete when the follow-up merges.
 
 ## Things learned in this repo
 

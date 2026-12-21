@@ -32,8 +32,7 @@ alias ccrm="$SCRIPT_DIR/ai/claude-session-delete.sh"
 alias edit-git-global="nvim $HOME/.config/git/config"
 alias edit-git-local='nvim "$(git rev-parse --show-toplevel)/.git/config"'
 alias gbd="$SCRIPT_DIR/git/delete-branch.sh"
-alias gprw="$SCRIPT_DIR/git/pr-worktree.sh"
-alias giw="$SCRIPT_DIR/git/issue-worktree.sh"
+alias gw="$SCRIPT_DIR/git/worktree.sh"
 alias view-diff="$SCRIPT_DIR/git/view-diff.sh"
 alias rsn="$SCRIPT_DIR/git/rex-session-nuke.sh"
 

@@ -4,8 +4,8 @@
 #
 # Usage: rex-session-nuke.sh   (run inside the Rex session to delete)
 #
-# In a linked worktree (one made by git worktree add, such as pr-worktree.sh and
-# issue-worktree.sh make), it removes the worktree, deletes its branch and its
+# In a linked worktree (one made by git worktree add, such as worktree.sh
+# makes), it removes the worktree, deletes its branch and its
 # folder, deletes the Claude Code history for that folder, then kills the Rex
 # session. Anywhere else, including the main checkout, it only kills the Rex
 # session. Before deleting uncommitted changes or commits that are on no remote,
