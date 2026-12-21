@@ -13,7 +13,7 @@ end
 
 local opts = {}
 opts.default_file_explorer = true
-opts.columns = {}
+opts.columns = { "icon" }
 opts.buf_options = {
   buflisted = false,
   bufhidden = "hide",

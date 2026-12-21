@@ -17,5 +17,7 @@ M.black = os.getenv("DRACULA_BLACK")
 M.gray = os.getenv("DRACULA_GRAY")
 M.steel_gray = os.getenv("DRACULA_STEEL_GRAY")
 M.dark_gray = os.getenv("DRACULA_DARK_GRAY")
+-- Directories in oil and codediff, the same purple as eza/theme.yml's `directory`
+M.directory = "#AE81FF"
 
 return M

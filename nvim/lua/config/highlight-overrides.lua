@@ -13,7 +13,7 @@ M.groups = {
   VertSplit = { fg = theme_colors.white, bg = theme_colors.background },
   WinSeparator = { fg = theme_colors.white, bg = theme_colors.background },
   Normal = { bg = theme_colors.background },
-  Directory = { bg = theme_colors.background, bold = true },
+  Directory = { fg = theme_colors.directory, bg = theme_colors.background, bold = false },
   NormalNC = { bg = theme_colors.background },
   SignColumn = { bg = theme_colors.background },
   FoldColumn = { bg = theme_colors.background },
@@ -30,7 +30,8 @@ M.groups = {
   qfText = { fg = theme_colors.white, bg = theme_colors.background },
 
   -- oil
-  OilDir = { bg = theme_colors.background, bold = true },
+  OilDir = { fg = theme_colors.directory, bg = theme_colors.background, bold = false },
+  OilDirHidden = { fg = theme_colors.directory, bg = theme_colors.background, bold = false },
 
   -- nvim icons
   NvimTreeRootFolder = { fg = theme_colors.steel_gray, bg = theme_colors.background },
@@ -46,17 +47,6 @@ M.groups = {
   MiniPickHeader = { fg = theme_colors.white, bg = theme_colors.background },
   MiniPickMatchRanges = { fg = theme_colors.green, bg = theme_colors.background, bold = true },
   MiniPickNormal = { fg = theme_colors.white, bg = theme_colors.background },
-
-  --Mini Icons
-  MiniIcons = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsAzure = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsRed = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsOrange = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsGreen = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsBlue = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsPurple = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsCyan = { fg = theme_colors.steel_gray, bg = theme_colors.background },
-  MiniIconsYellow = { fg = theme_colors.steel_gray, bg = theme_colors.background },
 
   -- Lualine
   lualine_transitional_lualine_a_normal_to_StatusLine = { fg = theme_colors.cyan, bg = theme_colors.background },

@@ -37,4 +37,4 @@ require("monokai-pro").setup({
     return require("config.highlight-overrides").groups
   end,
 })
-vim.cmd.colorscheme("monokai-pro")
+vim.cmd.colorscheme("monokai-pro-classic")
