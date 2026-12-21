@@ -11,19 +11,19 @@ local opt_local = vim.opt_local
 local lsp = vim.lsp
 local ui2 = require("vim._core.ui2")
 
+-- Since 0.13, ui2 reads the message timeout and the expanded cmdline's height from 'messagesopt'.
+-- maxheight is a percentage of 'lines', rounded up, so 1 keeps it to one row up to 100 lines.
+o.messagesopt = "hit-enter,history:500,progress:c,maxheight:1,timeout:4000"
+
 ui2.enable({
   enable = true,
   msg = {
     targets = "msg",
-    cmd = {
-      height = 1,
-    },
     dialog = {
       height = 1,
     },
     msg = {
       height = 1,
-      timeout = 4000,
     },
     pager = {
       height = 1,
