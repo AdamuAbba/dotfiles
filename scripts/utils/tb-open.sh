@@ -1,7 +1,7 @@
 #!/bin/bash
 # Opens a page as a background tab in the Rex session's terminal-browser, so each
 # session keeps one browser. A session with no browser yet gets one in a new
-# background Rex tab named "Browser", recorded for rex-resume.
+# background Rex tab named "Browser".
 #   tb-open.sh <rex session, or a pane in it such as $REX_BLOCK> <url>
 # Prints the browser's key and the page's tab id, for
 # terminal-browser action --browser <key> --tab <id>.
@@ -37,7 +37,6 @@ fi
 block=$(rex window new -s "$session" "Browser" --focus=false --json -- terminal-browser "$url" |
   jq -r '.block_ids[0] // empty')
 [ -n "$block" ] || { error "couldn't open a Rex tab for $url"; exit 1; }
-"$SCRIPT_DIR/rex-browser-map.sh" "$session" "$block" "$url"
 # The browser lists itself once it has started, within a few seconds
 for _ in $(seq 40); do
   key=$(session_browser)

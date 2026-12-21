@@ -41,12 +41,11 @@ disappears.
 One daemon serves every browser. Each daemon takes the first profile folder that
 no live daemon has locked, adding `-2`, `-3` and so on to the name. If several
 browsers start at once with no daemon running, each starts its own, and all but
-one end up in a fresh profile without your logins. `rex-resume` waits for the
+one end up in a fresh profile without your logins. `tb-restart` waits for the
 first browser's daemon before starting the rest for this reason. To get back to
 the main profile, quit every browser (`terminal-browser shutdown`), then open
 one browser before the others.
 
 In Rex, open pages in a tab of their own rather than a split; a split is too
-narrow on a 14-inch screen. Typing `terminal-browser <url>` in a Rex pane
-records the page so `rex-resume` can reopen it after a Rex restart (see
-`rex/README.md`).
+narrow on a 14-inch screen. Rex reopens every browser, with its tabs, after a
+server restart (see `rex/README.md`).

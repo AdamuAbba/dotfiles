@@ -75,14 +75,7 @@ again by itself, in the same conversation, through the hook `rex skill setup`
 installs (server preview.25 and later). Neovim comes back too when it ran in a
 folder under `~/Documents` with at most one file or folder, or with `-c` as
 `view-diff` runs it (the rules in `init.lua`, server preview.26 and later).
-Unsaved edits are lost. Every other pane comes back as an empty shell.
-
-`rex-resume` (an alias in `zshrc-config/aliases.zsh`) reopens the
-terminal-browser pages, which `scripts/utils/rex-browser-map.sh` records when
-they open: from the md-preview hook, the pr-review skill, or typing
-`terminal-browser <url>` in a pane (the wrapper in `zshrc-config/rex.zsh`).
-Every tab comes back, in order, with the same one in front.
-`scripts/utils/rex-browser-tabs.sh` saves the tab list every 30 seconds, so a
-tab opened less than 30 seconds before the restart is lost. The records live in
-`~/.local/state/rex-claude/browsers`, and `rex-resume --dry-run` shows what it
-would do.
+Unsaved edits are lost. terminal-browser (0.19 and later) comes back with its
+tabs: it tells Rex how to restore itself, and the
+`resume.trust.terminal-browser` rule in `init.lua` lets Rex run that. Every
+other pane comes back as an empty shell.

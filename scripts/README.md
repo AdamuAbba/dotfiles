@@ -9,12 +9,8 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   in `symlinks.conf`. Run it from the repo root.
 - `helpers.sh`: the `info`, `success`, `warning` and `error` messages the other
   scripts print with
-- `tb-helpers.sh`: the terminal-browser steps `rex-resume.sh` and
-  `tb-restart.sh` share: wait for a browser to start in a pane, and start one
-  with its tabs
-- `rex-resume.sh` (alias `rex-resume`): reopens the terminal-browser pages, with
-  their tabs, after a Rex server restart (Rex resumes Claude Code itself); see
-  `rex/README.md`
+- `tb-helpers.sh`: the terminal-browser steps `tb-restart.sh` uses: wait for a
+  browser to start in a pane, and start one with its tabs
 - `claude-restart-idle.sh` (alias `claude-restart-idle`): restarts the idle
   Claude Code sessions in Rex with `claude --resume`, so they read changed
   instructions; `--dry-run` lists what it would do
@@ -24,11 +20,6 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 - `tb-restart.sh` (alias `tb-restart`): restarts every terminal-browser in Rex
   on the installed version, in the same Rex tab with the same tabs; `--dry-run`
   lists what it would do
-- `rex-browser-map.sh`: records which page each terminal-browser pane shows, for
-  `rex-resume`
-- `rex-browser-tabs.sh`: saves the open tabs of each recorded terminal-browser
-  pane every 30 seconds, so `rex-resume` reopens all of them;
-  `rex-browser-map.sh` starts it when none is running
 - `branch-merged.sh`: prints "merged, safe to delete" next to the branch in the
   Starship prompt and the Claude Code status line once the branch's last commit
   was the head of a merged GitHub PR. It needs `gh` signed in, and caches

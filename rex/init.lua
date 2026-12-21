@@ -19,6 +19,12 @@ for name, command in pairs({
   })
 end
 
+-- terminal-browser (0.19 and later) reports `open --restore=<id>` to reopen its tabs after a
+-- server restart. Its ids hold letters, digits, "-" and "_", such as 93UeFGsheF-E1UAp.
+rex.set("resume.trust.terminal-browser", {
+  command = { "/opt/homebrew/bin/terminal-browser", "open", rex.match.name({ prefix = "--restore=" }) },
+})
+
 -- >>> leaf >>>
 -- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
 -- plugin: f49552ee7f638a32
@@ -29,5 +35,5 @@ if leaf_file then
   leaf_file:close()
   dofile(leaf_plugin).setup({ bin = { "/opt/homebrew/bin/leaf" } })
 end
--- open: idle classic simulator
+-- open: idle classic simulator extensions:fd19da63781f056d
 -- <<< leaf <<<

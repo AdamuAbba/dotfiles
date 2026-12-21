@@ -49,7 +49,6 @@ alias rm='trash'
 alias update-brew-pkgs="$HOME/.config/scripts/utils/update-brew-pkgs.sh"
 alias agg="agg -v --theme dracula --font-size 23 --font-family '$THEME_FONT' --fps-cap 60"
 alias sqlite3="sqlite3 -table -readonly -ifexists"
-alias rex-resume="$HOME/.config/scripts/utils/rex-resume.sh"
 alias rex-settings="$HOME/.config/scripts/utils/rex-settings.sh"
 alias router-reboot="$HOME/.config/scripts/utils/router-reboot.sh"
 alias claude-restart-idle="$HOME/.config/scripts/utils/claude-restart-idle.sh"

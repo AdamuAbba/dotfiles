@@ -9,7 +9,6 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "$SCRIPT_DIR/helpers.sh"
 . "$SCRIPT_DIR/tb-helpers.sh"
 
-dir="${REX_CLAUDE_STATE:-$HOME/.local/state/rex-claude}/browsers"
 dry_run=false
 [ "${1:-}" = "--dry-run" ] && dry_run=true
 
@@ -74,14 +73,9 @@ for restart in ${restarts[@]+"${restarts[@]}"}; do
     rex block call -s "$session" -b "$old" process >/dev/null 2>&1 || break
     sleep 0.5
   done
-  "$SCRIPT_DIR/rex-browser-map.sh" --forget "$old"
 
   tabs=$(jq -c '.tabs' <<<"$restart")
   tb_start_with_tabs "$session" "$spare" "$tabs" || continue
-  "$SCRIPT_DIR/rex-browser-map.sh" "$session" "$spare" "$url"
-  # Save the tabs now, so rex-resume has all of them before rex-browser-tabs.sh runs
-  jq --argjson tabs "$tabs" '.tabs = $tabs' "$dir/${spare#block:}.json" \
-    >"$dir/${spare#block:}.json.tmp" && mv "$dir/${spare#block:}.json.tmp" "$dir/${spare#block:}.json"
   count=$(jq 'length' <<<"$tabs")
   success "$url: restarted$([ "$count" -gt 1 ] && echo " with $((count - 1)) more tab(s)")"
 done

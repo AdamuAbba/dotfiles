@@ -1,9 +1,8 @@
 #!/bin/bash
 # Closes one tab of a terminal-browser. Closing a browser's last tab leaves an
 # empty browser in its pane, so for the last tab it closes the Rex tab holding the
-# browser instead and forgets it for rex-resume.
+# browser instead.
 #   tb-close.sh <browser key> <tab id>
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 [ "$#" -eq 2 ] || { echo "usage: tb-close.sh <browser key> <tab id>" >&2; exit 1; }
 key="$1" tab="$2"
@@ -23,4 +22,3 @@ for session in $(rex session ls -q --short=false); do
     break
   fi
 done
-"$SCRIPT_DIR/rex-browser-map.sh" --forget "$block"

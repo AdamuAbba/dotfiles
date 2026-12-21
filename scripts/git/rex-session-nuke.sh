@@ -61,8 +61,8 @@ handoff_docs_in() {
 kill_rex_session() {
   local session="$1" file
   shift
-  # Forget the panes rex-resume would otherwise try to bring back
-  for file in "$state_dir"/*.json "$state_dir"/browsers/*.json; do
+  # Forget the session's Claude panes, so claude-restart-idle doesn't look for them
+  for file in "$state_dir"/*.json; do
     [ "$(jq -r '.rex_session // empty' "$file" 2>/dev/null)" = "$session" ] && rm -f "$file"
   done
   # The history goes after Claude has exited and stopped writing. Killing the

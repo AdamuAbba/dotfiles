@@ -1,6 +1,5 @@
 #!/bin/bash
-# terminal-browser steps that rex-resume.sh and tb-restart.sh share. Source it
-# after helpers.sh.
+# terminal-browser steps for tb-restart.sh. Source it after helpers.sh.
 
 # Waits up to 20 seconds for a browser to start in a Rex pane and prints its key
 tb_wait_for_browser() {
