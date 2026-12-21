@@ -61,7 +61,7 @@ commands can find it (GitHub's React ids such as `_r_f6_` change between loads):
 
 ```sh
 a eval 'document.querySelector("meta[name=user-login]")?.content'
-a eval '(() => { const ts=[...document.querySelectorAll("textarea")].filter(t => t.placeholder==="Use Markdown to format your comment" && !t.value); const t=ts.at(-1); if(!t) return "none"; t.setAttribute("data-claude-comment",""); return ts.length+" match"; })()'
+a eval '(() => { const ph=["Leave a comment","Use Markdown to format your comment"]; const ts=[...document.querySelectorAll("textarea")].filter(t => ph.includes(t.placeholder) && !t.value); const t=ts.at(-1); if(!t) return "none"; t.setAttribute("data-claude-comment",""); return ts.length+" match"; })()'
 ```
 
 - No login: tell the user to sign in in that tab and reload it. Never type

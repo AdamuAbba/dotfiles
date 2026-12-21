@@ -86,6 +86,27 @@ the rules.
 
 - Show what the push sends: `git log --oneline origin/<branch>..HEAD` (or every
   commit, for a branch new to `origin`), and which remote branch it goes to.
+- If those commits change anything under `.github/workflows/`
+  (`git diff --name-only origin/<branch>..HEAD -- .github/workflows/`, or every
+  workflow file for a branch new to `origin`), and `act` is installed with
+  Docker running, run the changed workflows locally before the push picker:
+  - Export what's committed into a new scratchpad folder and make it a repo
+    there: `git archive HEAD | tar -x -C <dir>`, then
+    `git init -q && git add -A` inside `<dir>`. The checkout stays untouched,
+    and the run sees the commit without unstaged changes.
+  - From `<dir>`, run
+    `act --bind --container-architecture linux/arm64 -W .github/workflows/<file>`
+    for each changed file, as a background task. `--bind` keeps the `.git`
+    folder that steps like `git ls-files` need. On Apple Silicon, amd64
+    containers fail every `tar` extraction ("Function not implemented"), which
+    breaks `actions/setup-node` and release downloads; arm64 containers work,
+    and Docker still runs x86_64 binaries inside them.
+  - Report each job as passed or failed, with the failing step. The export has
+    no history and act has no real `GITHUB_TOKEN`, so a job that reads history
+    or calls the GitHub API can pass or fail here for reasons GitHub won't
+    share; say when a result looks like one of those.
+  - act approximates GitHub's amd64 runners, so a pass doesn't promise a green
+    run. Put the results in the push picker's context.
 - Picker: push to `origin/<branch>`, or stop and leave the commit local.
 - `git push origin <branch>`, adding `-u` only when the branch has no upstream.
   Never `--force` or `--force-with-lease`. If the push is refused, report why

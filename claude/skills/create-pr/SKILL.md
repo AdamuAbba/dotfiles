@@ -23,8 +23,9 @@ that PR's title or body instead (see "Update an existing PR").
   creates one, no `create_pull_request` from the `github` MCP server, and no
   `terminal-browser action` that clicks, presses Enter in, or submits the form.
   Reading the page is fine. Filling a field is fine when a step below says so.
-- Never push. "Git is mine" applies: if the branch isn't on a remote, stop and
-  give the user the push command.
+- Never push without approval. "Git needs my approval" applies: if the branch
+  isn't on a remote, stop and offer to push it in the picker, and push only if
+  the user picks that.
 - Never open a PR whose text the user hasn't approved in the chat.
 - The one write allowed is `gh pr edit <number> --title/--body-file` on the
   branch's own open or draft PR, after the user approves the exact change in the
