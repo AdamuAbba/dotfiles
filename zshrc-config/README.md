@@ -42,7 +42,7 @@ folder to `~/zshrc-config`, which is where `.zshrc` sources them from.
   `zsh/` or `zshrc-config/` changed after it started, unless it has jobs
 - `kache.zsh`: the kache compiler cache shims on `PATH`, its test runner and
   completion; see `cargo/README.md`
-- `tmux.zsh`, `fzf.zsh`, `ghostty.zsh`, `ripgrep.zsh`, `pager.zsh`,
+- `tmux.zsh`, `fzf.zsh`, `ghostty.zsh`, `ripgrep.zsh`, `eza.zsh`, `pager.zsh`,
   `asciinema.zsh`, `ssh.zsh`, `android.zsh`, `text-editor.zsh`: one tool each
 
 ## Setting up a new Mac

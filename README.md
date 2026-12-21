@@ -70,6 +70,7 @@ and the zsh completions expect it there.
 - [scripts](scripts/README.md): what each script does and what runs it
 - [cargo](cargo/README.md): Cargo settings and the kache compiler cache
 - [zshrc-config](zshrc-config/README.md): the zsh files and their load order
+- [eza](eza/README.md): the `ls` theme and the script that generates it
 - [tmux](tmux/README.md): tmux, its scripts and plugins
 - [aerospace](aerospace/README.md): workspaces and window rules
 - [karabiner](karabiner/README.md): key remapping

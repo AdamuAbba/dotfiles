@@ -38,7 +38,12 @@ alias view-diff="$SCRIPT_DIR/git/view-diff.sh"
 alias rsn="$SCRIPT_DIR/git/rex-session-nuke.sh"
 
 #============================================= POSIX/Unix util (enhancements) ========================================
-alias ls="ls -p -a --color=always"
+# Claude Code's shell copies these aliases, and its commands parse ls output
+if [[ -z $CLAUDECODE ]]; then
+  alias ls="LS_COLORS= eza --group-directories-first --grid --no-quotes --color=always --sort=type --all --icons=always --no-filesize --no-time --no-user --no-permissions --show-symlinks"
+else
+  alias ls="ls -p -a --color=always"
+fi
 
 #============================================= tools =============================================
 alias rm='trash'
