@@ -45,8 +45,6 @@ brew "gettext"
 brew "ncurses"
 # Portable Foreign Function Interface library
 brew "libffi"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Language Server for Bash
 brew "bash-language-server"
 # Secrets scanner built for configurability and speed
@@ -195,6 +193,8 @@ brew "neovim"
 brew "ninja"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@1.1"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Outputs current CPU temperature for OSX
 brew "osx-cpu-temp"
 # 7-Zip (high compression file archiver) implementation
@@ -330,7 +330,7 @@ cask "nikitabobko/tap/aerospace"
 # Tools for building Android applications
 cask "android-studio"
 # Terminal-based AI coding assistant
-cask "claude-code"
+cask "claude-code@latest"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
 # Voice and text chat software
@@ -371,8 +371,6 @@ cask "keyboardcleantool"
 cask "kotlin-lsp"
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
-# Collaboration platform for API development
-cask "postman"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
 # Terminal-based web browser

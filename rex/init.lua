@@ -1,4 +1,4 @@
--- Rex config, mirroring ghostty/config keybinds.
+-- Rex config. Key bindings live in keys.lua.
 -- Appearance (font, theme, padding) lives in the app's Settings, not here.
 -- Reload with `rex config reload`.
 

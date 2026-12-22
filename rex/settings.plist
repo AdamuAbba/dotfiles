@@ -582,8 +582,12 @@
 	<true/>
 	<key>Workspace.showsPaneHeaders</key>
 	<false/>
+	<key>Workspace.sidebarCollapsed</key>
+	<false/>
 	<key>Workspace.sidebarPosition</key>
 	<string>left</string>
+	<key>Workspace.tabBarEdge</key>
+	<string>top</string>
 	<key>Workspace.tabIconCount</key>
 	<integer>1</integer>
 	<key>Workspace.tabIconTintMode</key>
@@ -620,6 +624,8 @@
 	<true/>
 	<key>Workspace.terminalSmoothScrolling</key>
 	<true/>
+	<key>Workspace.toolbarBehavior</key>
+	<string>alwaysShow</string>
 	<key>Workspace.usesAdvancedCustomization</key>
 	<false/>
 	<key>Workspace.usesGestures</key>

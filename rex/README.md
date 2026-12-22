@@ -3,9 +3,9 @@
 Configuration for Rex, Superlogical's terminal multiplexer (in beta).
 `symlinks.conf` links this folder to `~/.config/rex`.
 
-- `init.lua`: bindings that mirror Ghostty's (`ctrl+shift+t` for tabs,
-  `ctrl+shift+p` for splits, `ctrl+shift+hjkl` to move between panes), then
-  loads `keys.lua`
+- `init.lua`: loads `keys.lua`, sets which programs come back after a restart
+  (see "Getting programs back after a restart"), and loads the leaf plugin when
+  it's installed. It has no key bindings of its own
 - `keys.lua`: the `ctrl+g` prefix bindings, the floating scratch terminal
   (`ctrl+g f`), the key bindings sheet (`ctrl+g ?`), the quick switcher on its
   Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list, and a tab picker without a
@@ -34,8 +34,8 @@ rex config reload
 2. Run `scripts/utils/symlinks.sh --create` from the repo root.
 3. Quit Rex, run `scripts/utils/rex-settings.sh import`, then open Rex again. It
    applies the saved Settings; Rex ignores them if it is running.
-4. Open a new shell. `zshrc-config/rex.zsh` puts `rex` on `PATH`, loads its
-   completion, and wraps `terminal-browser` (see below).
+4. Open a new shell. `zshrc-config/rex.zsh` puts `rex` on `PATH` and loads its
+   completion.
 5. Check that Claude Code is wired up:
 
    ```bash
