@@ -88,8 +88,9 @@ the rules.
   commit, for a branch new to `origin`), and which remote branch it goes to.
 - If those commits change anything under `.github/workflows/`
   (`git diff --name-only origin/<branch>..HEAD -- .github/workflows/`, or every
-  workflow file for a branch new to `origin`), and `act` is installed with
-  Docker running, run the changed workflows locally before the push picker:
+  workflow file for a branch new to `origin`), and `act` is installed, run the
+  changed workflows locally before the push picker. If Docker isn't running, ask
+  in a picker whether to start it first:
   - Export what's committed into a new scratchpad folder and make it a repo
     there: `git archive HEAD | tar -x -C <dir>`, then
     `git init -q && git add -A` inside `<dir>`. The checkout stays untouched,

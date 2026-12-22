@@ -193,8 +193,8 @@ comments to post, and starts only when the user asks for them.
 - Installed apps read `docker/nodes.json` from master, so check every new image
   tag with the `docker-hub` tool `getRepositoryTag` (namespace
   `polarlightning`). `images[].architecture` should list both `amd64` and
-  `arm64`; ignore the small `unknown` entries. Use `curl` on the Hub API if
-  Docker isn't running.
+  `arm64`; ignore the small `unknown` entries. If Docker isn't running, ask in a
+  picker whether to start it, and use `curl` on the Hub API if the user says no.
 - When images aren't published, test node binaries directly. If `docker build`
   can't download them, download on the host and mount them into
   `debian:stable-slim`.

@@ -37,7 +37,7 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   opening a new one, and never touching a tab with a typed draft. Prints the
   browser key, tab id and `reused`, `navigated` or `new`
 - `rex-goto-window.sh`: switches the Rex app's screen to a tab of a session with
-  `client.tab.goto`, since `rex window focus` only changes the server's active
+  `session.select`, since `rex window focus` only changes the server's active
   window
 - `tb-close.sh`: closes one terminal-browser tab, or the browser's Rex tab when
   it is the last one
