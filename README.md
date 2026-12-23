@@ -10,6 +10,7 @@ want, baby it's open source
 
 - [Installation](#installation)
 - [Folders](#folders)
+- [License](#license)
 
 ## Installation
 
@@ -75,3 +76,12 @@ and the zsh completions expect it there.
 - [aerospace](aerospace/README.md): workspaces and window rules
 - [karabiner](karabiner/README.md): key remapping
 - [nvim](nvim/README.md): Neovim
+
+## License
+
+My own code and configs here are under the [MIT license](LICENSE). Files that
+came from other people keep their own licenses: the Spoons in
+`hammerspoon/.hammerspoon/Spoons/` name their author and license in each
+`init.lua`, and the Iosevka fonts in `fonts/` are under the
+[SIL Open Font License](https://github.com/be5invis/Iosevka/blob/main/LICENSE.md).
+The same goes for anything I adapted from someone else's config.
