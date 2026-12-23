@@ -13,14 +13,17 @@ url="$2"
 session=$("$SCRIPT_DIR/rex-session.sh" "$1") || { error "no Rex session for $1"; exit 1; }
 
 # Prints "<browser key> <tab id>" for the first tab in the session's browsers
-# showing $url (ignoring a trailing slash), or nothing
+# showing $url, or nothing. Ignores a trailing slash, an #anchor and the
+# ?tab=readme-ov-file GitHub adds when you click a file tab on a repo's page
 find_tab() {
   local blocks
   blocks=$(rex block ls -s "$session" -q --short=false 2>/dev/null)
   terminal-browser ls --all --json 2>/dev/null |
-    jq -r --arg blocks "$blocks" --arg url "${url%/}" '($blocks | split("\n")) as $blocks
+    jq -r --arg blocks "$blocks" --arg url "$url" '
+      def page: sub("#.*"; "") | sub("\\?tab=[^&]*-ov-file$"; "") | rtrimstr("/");
+      ($blocks | split("\n")) as $blocks
       | [.browsers[] | select(.pane.pane as $pane | $blocks | index($pane)) | .key as $key
-         | .tabs[] | select((.url | rtrimstr("/")) == $url) | "\($key) \(.id)"] | .[0] // empty'
+         | .tabs[] | select((.url | page) == ($url | page)) | "\($key) \(.id)"] | .[0] // empty'
 }
 
 read -r key tab <<<"$(find_tab)"
