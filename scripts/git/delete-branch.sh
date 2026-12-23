@@ -2,8 +2,7 @@
 
 set -eu
 
-DRACULA_GREEN="#404F3C"
-DRACULA_WHITE="#ffffff"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # Spinner runs command in background and shows animation
 # Usage: spin "message" command [args...]
@@ -33,7 +32,6 @@ clear_line() {
   printf '\r%*s\r' 60 ''
 }
 
-# Deletion flow (runs inside tmux popup)
 delete_branch() {
   branch="$1"
   repo_root="$2"
@@ -88,8 +86,6 @@ delete_branch() {
         printf '  ✓ Switched to %s\n' "$fallback"
       else
         printf '  ✗ Cannot switch away from branch "%s" (no other branch); skipping local delete\n' "$branch"
-        printf '\nPress Enter to close...'
-        IFS= read -r _ || true
         exit 0
       fi
     fi
@@ -125,27 +121,11 @@ delete_branch() {
   else
     printf '  ✗ Failed to delete branch %s\n' "$branch"
   fi
-
-  printf '\nPress Enter to close...'
-  IFS= read -r _ || true
 }
 
 main() {
-  # Handle popup mode (called from tmux display-popup)
-  if [ "${1:-}" = "--popup" ]; then
-    shift
-    branch="$1"
-    repo_root="$2"
-    delete_branch "$branch" "$repo_root"
-    exit 0
-  fi
-
   command -v git >/dev/null 2>&1 || {
     printf '%s\n' "git required" >&2
-    exit 1
-  }
-  command -v fzf >/dev/null 2>&1 || {
-    printf '%s\n' "fzf required" >&2
     exit 1
   }
 
@@ -164,37 +144,24 @@ main() {
     exit 0
   fi
 
-  selected=$(printf '%s\n' "$branches" | fzf --tmux 50%,50% \
-    --info=hidden \
-    --padding=0,0,0,1.5% \
-    --border=rounded \
-    --border-label=" Delete git branch " \
-    --color=label:bold:${DRACULA_WHITE} \
-    --color=border:bold:${DRACULA_WHITE} \
-    --color=input-border:${DRACULA_WHITE},input-label:${DRACULA_WHITE} \
-    --color=bg+:${DRACULA_GREEN},fg+:${DRACULA_WHITE} \
-    --border-label-pos=3 \
-    --list-border=none \
-    --input-border \
-    --prompt=' ') || exit 0
+  current=$(git branch --show-current)
+  prompt=$(printf '%s\n' "$branches" | jq -Rnc --arg current "$current" '{
+    title: "Delete git branch",
+    placeholder: "Filter branches",
+    items: [inputs | {id: ., icon: "branch"} + if . == $current then {detail: "current"} else {} end]
+  }')
+  # rex-pick.sh exits 1 when closed without an answer, which is no error here
+  branch=$("$SCRIPT_DIR/../utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
 
-  [ -z "$selected" ] && exit 0
-  branch=$selected
+  # "Keep it" comes first, so pressing Enter twice deletes nothing
+  prompt=$(jq -nc --arg branch "$branch" '{
+    title: "Delete \($branch) here and on the remote?",
+    items: [{id: "keep", title: "Keep it"}, {id: "delete", title: "Delete \($branch)"}]
+  }')
+  answer=$("$SCRIPT_DIR/../utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
+  [ "$answer" = "delete" ] || exit 0
 
-  # Get script path for re-invocation
-  script_path="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
-
-  # Check if we're in tmux
-  if [ -n "${TMUX:-}" ]; then
-    tmux display-popup \
-      -w 60% \
-      -h 40% \
-      -T " Deleting: $branch " \
-      -E "$script_path --popup '$branch' '$repo_root'"
-  else
-    # Not in tmux, run directly
-    delete_branch "$branch" "$repo_root"
-  fi
+  delete_branch "$branch" "$repo_root"
 }
 
 main "$@"

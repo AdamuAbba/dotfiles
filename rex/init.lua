@@ -3,6 +3,7 @@
 -- Reload with `rex config reload`.
 
 require("keys")
+require("ask")
 
 -- Reopen Neovim after a server restart, with at most one file or folder. -c is how
 -- view-diff opens codediff. Unsaved edits are lost: swapfile is off.

@@ -29,8 +29,6 @@ brew "readline"
 brew "xz"
 # Checks ansible playbooks for practices and behaviour
 brew "ansible-lint"
-# Record and share terminal sessions
-brew "asciinema"
 # Automatic configure script builder
 brew "autoconf"
 # Tool for generating GNU Standards-compliant Makefiles

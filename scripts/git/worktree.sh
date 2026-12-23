@@ -13,7 +13,7 @@
 # Then opens the Rex session <repo>::<worktree folder>, creating it if it doesn't exist yet, with
 # a Claude tab and a shell tab. For an issue, Claude explains it and makes a visual explanation,
 # with the issue page in terminal-browser; for a PR, Claude runs /pr-review; for a branch, Claude
-# starts with no prompt.
+# starts with no prompt. The Claude session is named after the worktree folder.
 
 set -euo pipefail
 
@@ -90,7 +90,8 @@ session_id_for() {
 open_session() {
   local worktree_path="$1" remote="$2" prompt="$3" page_title="${4:-}" page_url="${5:-}"
   local name session_id
-  local claude=(claude)
+  #-- the name shows in the prompt box and tab title, and `claude --resume <name>` finds it
+  local claude=(claude --name "$(basename "$worktree_path")")
   [ -n "$prompt" ] && claude+=("$prompt")
 
   if ! command -v rex >/dev/null 2>&1; then

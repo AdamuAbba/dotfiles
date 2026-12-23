@@ -25,7 +25,6 @@ alias edit-lnd="nvim ~/Library/Application\ Support/Lnd/lnd.conf"
 alias lnd="lnd --configfile=$HOME/Library/Application\ Support/Lnd/lnd.conf"
 
 #============================================= AI =============================================
-alias run-prompt="$HOME/.config/scripts/ai/run-prompt.sh"
 alias ccrm="$SCRIPT_DIR/ai/claude-session-delete.sh"
 
 #============================================= github =============================================

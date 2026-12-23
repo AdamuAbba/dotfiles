@@ -37,13 +37,13 @@ folder to `~/zshrc-config`, which is where `.zshrc` sources them from.
 - `homebrew.zsh`: Homebrew's environment
 - `ai/providers.zsh`: `GITHUB_TOKEN` and `PENPOT_MCP_TOKEN`, read from the macOS
   keychain; `ai/claude.zsh`: Claude Code settings
-- `rex.zsh`: Rex on `PATH`, its completion, and the `terminal-browser` wrapper
+- `rex.zsh`: Rex on `PATH` and its completion
 - `auto-reload.zsh`: reloads an open shell before its next prompt when a file in
   `zsh/` or `zshrc-config/` changed after it started, unless it has jobs
 - `kache.zsh`: the kache compiler cache shims on `PATH`, its test runner and
   completion; see `cargo/README.md`
 - `tmux.zsh`, `fzf.zsh`, `ghostty.zsh`, `ripgrep.zsh`, `eza.zsh`, `pager.zsh`,
-  `asciinema.zsh`, `ssh.zsh`, `android.zsh`, `text-editor.zsh`: one tool each
+  `ssh.zsh`, `android.zsh`, `text-editor.zsh`: one tool each
 
 ## Setting up a new Mac
 

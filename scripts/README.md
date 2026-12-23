@@ -36,6 +36,9 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   tab already on that page or loading it in a tab on the same repo before
   opening a new one, and never touching a tab with a typed draft. Prints the
   browser key, tab id and `reused`, `navigated` or `new`
+- `rex-pick.sh`: shows a list in Rex's command palette and prints what you
+  picked, for other scripts to use. It needs the `ask_pick` action in
+  `rex/ask.lua`
 - `rex-goto-window.sh`: switches the Rex app's screen to a tab of a session with
   `session.select`, since `rex window focus` only changes the server's active
   window
@@ -62,7 +65,8 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   issue it starts a branch where Claude explains the issue and draws it with
   visual-explainer, next to the issue's page in terminal-browser; for a PR it
   checks the PR out and runs `/pr-review`. `gw <branch>` reuses or starts that
-  branch and opens Claude with no prompt
+  branch and opens Claude with no prompt. The Claude session gets the worktree
+  folder's name
 - `view-diff.sh` (alias `view-diff`): opens the current branch's changes in
   Neovim with codediff, from its merge base with upstream's default branch (or
   origin's, without an `upstream` remote) to the working tree, so language
@@ -72,20 +76,19 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   every commit and push Claude makes, and the `secret-scan` skill before those.
   `.github/workflows/secret-scan.yml` runs the same scan on GitHub for every
   push and pull request to `main`, whoever makes it
-- `delete-branch.sh` (alias `gbd`): picks branches in fzf and deletes them
-  locally and on the remote
+- `delete-branch.sh` (alias `gbd`): picks a branch in Rex's command palette and,
+  once you confirm, deletes it locally and on the remote. Works only in Rex
 - `rex-session-nuke.sh` (alias `rsn`): deletes the Rex session it runs in; in a
   linked worktree it first removes the worktree, its branch, folder and Claude
   Code history, asking before it loses uncommitted or unpushed work
 
 ## ai
 
-- `run-prompt.sh` (alias `run-prompt`): runs a prompt from `ai/presets/`
-- `claude-session-delete.sh` (alias `ccrm`): picks Claude Code session
-  transcripts in fzf and deletes them with their subagent folders. Headless
-  `claude -p` runs are hidden unless you pass `--all`. In Rex it opens in a
-  floating pane. Mark several with tab (ctrl-a marks all, ctrl-d clears) and
-  press enter to delete them together
+- `claude-session-delete.sh` (alias `ccrm`): lists Claude Code session
+  transcripts in Rex's command palette. Tick the ones to go and press
+  Cmd+Return; once you confirm, it moves them to the Trash with their subagent
+  folders. Headless `claude -p` runs are hidden unless you pass `--all`, and
+  `--dry-run` only shows what you ticked. Works only in Rex
 
 ## mac-os
 

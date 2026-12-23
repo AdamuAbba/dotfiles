@@ -12,12 +12,7 @@
     "sessionUrl": false
   },
   "permissions": {
-    "allow": [
-      "Skill(claude-api)",
-      "Bash(sh -n /Users/abba/Documents/dotfiles/scripts/ai/run-prompt.sh)",
-      "Bash(git submodule *)",
-      "mcp__argent"
-    ],
+    "allow": ["Skill(claude-api)", "Bash(git submodule *)", "mcp__argent"],
     "deny": [
       "mcp__peekaboo__action",
       "mcp__peekaboo__agent",

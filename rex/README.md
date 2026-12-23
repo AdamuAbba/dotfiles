@@ -3,14 +3,16 @@
 Configuration for Rex, Superlogical's terminal multiplexer (in beta).
 `symlinks.conf` links this folder to `~/.config/rex`.
 
-- `init.lua`: loads `keys.lua`, sets which programs come back after a restart
-  (see "Getting programs back after a restart"), and loads the leaf plugin when
-  it's installed. It has no key bindings of its own
+- `init.lua`: loads `keys.lua` and `ask.lua`, sets which programs come back
+  after a restart (see "Getting programs back after a restart"), and loads the
+  leaf plugin when it's installed. It has no key bindings of its own
 - `keys.lua`: the `ctrl+g` prefix bindings, the floating scratch terminal
   (`ctrl+g f`), the key bindings sheet (`ctrl+g ?`), the quick switcher on its
   Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list, and a tab picker without a
   key ("Pick a Tab" in the command palette). The tab picker needs a Rex server
   from 0.1.0-preview.21 on, the first with `rex.ui.pick`
+- `ask.lua`: the `ask_pick` action, which lets shell scripts show a list in the
+  command palette through `scripts/utils/rex-pick.sh`
 - `ctrl+hjkl` (in `keys.lua`) move between Rex panes and Neovim splits alike,
   through vim-rex-navigator. Neovim installs it
   (`nvim/lua/util/vim-rex-navigator.lua`), and until Neovim has started once on
