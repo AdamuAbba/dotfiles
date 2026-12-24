@@ -7,7 +7,7 @@ Configuration for Rex, Superlogical's terminal multiplexer (in beta).
   after a restart (see "Getting programs back after a restart"), and loads the
   leaf plugin when it's installed. It has no key bindings of its own
 - `keys.lua`: the `ctrl+g` prefix bindings, the floating scratch terminal
-  (`ctrl+g f`), the key bindings sheet (`ctrl+g ?`), the quick switcher on its
+  (`ctrl+g f`), the key bindings list (`ctrl+g ?`), the quick switcher on its
   Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list, and a tab picker without a
   key ("Pick a Tab" in the command palette). The tab picker needs a Rex server
   from 0.1.0-preview.21 on, the first with `rex.ui.pick`

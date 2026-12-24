@@ -119,22 +119,62 @@ rex.action({
 })
 rex.bind("ctrl+g>f", "float_term")
 
--- ctrl+g>? lists my key bindings in a floating pane; esc or q closes it
+-- ctrl+g>? lists my key bindings in the command palette: type to filter, return runs
+-- the chosen one, esc closes it.
+-- vim-rex-navigator binds functions, which Rex can't name, so name its keys here
+local navigator_keys = { ["ctrl+h"] = "left", ["ctrl+j"] = "down", ["ctrl+k"] = "up", ["ctrl+l"] = "right" }
+
 rex.action({
-  name = "keymap_sheet",
+  name = "keymap_list",
   title = "Show Key Bindings",
   run = function()
-    return check(rex.session.new_layer({
-      layout = rex.layout.block({
-        flavor = "com.superlogical.terminal.shell",
-        options = { command = { os.getenv("HOME") .. "/.config/scripts/utils/rex-keymap-sheet.sh" } },
-      }),
-      bounds = scratch_bounds,
-      focus = true,
-    }))
+    local keymap = check(rex.call("client.keymap", {}))
+    -- Titles come from the server's actions plus the app's, since client actions live in the app
+    local titles, on_server = {}, {}
+    for _, action in ipairs(check(rex.client.inspect({})).actions or {}) do
+      titles[action.name] = action.title
+    end
+    for _, action in ipairs(keymap.actions) do
+      titles[action.name] = action.title
+      on_server[action.name] = true
+    end
+
+    -- The keymap lists the newest binding first; go backwards to follow this file's order
+    local items, chosen = {}, {}
+    for i = #keymap.bindings, 1, -1 do
+      local binding = keymap.bindings[i]
+      local keys = table.concat(binding.keys, " ")
+      local action, args = binding.action, binding.args
+      if action == "client.key.forward" and navigator_keys[keys] then
+        action, args = "pane.focus", { direction = navigator_keys[keys] }
+      end
+      if action ~= "keymap_list" then
+        local values = {}
+        for _, value in pairs(args or {}) do
+          values[#values + 1] = tostring(value)
+        end
+        local suffix = #values > 0 and " (" .. table.concat(values, ", ") .. ")" or ""
+        local id = tostring(i)
+        items[#items + 1] = { id = id, title = (titles[action] or action) .. suffix, detail = keys }
+        chosen[id] = { action = action, args = args }
+      end
+    end
+
+    local id = rex.ui.pick({ title = "Key Bindings", placeholder = "Filter key bindings", items = items })
+    local pick = id and chosen[id]
+    if pick == nil then
+      return
+    end
+    -- As the palette closes, the app puts focus back on the pane it opened over, undoing any
+    -- focus change made before that (Rex bug), so let it close first
+    rex.sleep(0.3)
+    if on_server[pick.action] then
+      return check(rex.invoke(pick.action, pick.args))
+    end
+    rex.client.queue(pick.action, pick.args)
   end,
 })
-rex.bind("ctrl+g>shift+/", "keymap_sheet")
+rex.bind("ctrl+g>shift+/", "keymap_list")
 
 -- tab_picker lists the tabs in this session in the command palette to search and
 -- switch; esc closes it. A tab shows its own name if it was renamed, otherwise the

@@ -47,7 +47,6 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 - `lint-pins.sh`: moves the tool versions pinned in `.github/workflows/lint.yml`
   to the installed Homebrew ones, after checking CI can get them; the pre-commit
   hook runs it
-- `rex-keymap-sheet.sh`: the key bindings sheet that `ctrl+g ?` opens in Rex
 - `rex-settings.sh` (alias `rex-settings`): saves the Rex app's Settings to
   `rex/settings.plist` (`export`) and applies them on another Mac (`import`,
   with Rex quit)
