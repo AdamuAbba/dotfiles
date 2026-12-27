@@ -552,6 +552,8 @@
 	<false/>
 	<key>Workspace.experiments.usesNewQuickSwitcher</key>
 	<true/>
+	<key>Workspace.experiments.usesSuperlogicalNetworking</key>
+	<true/>
 	<key>Workspace.focusFollowsMouse</key>
 	<false/>
 	<key>Workspace.inactivePaneFadeMode</key>

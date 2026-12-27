@@ -61,7 +61,9 @@ as `--repo OWNER/REPO` below; don't run `gh repo set-default` yourself.
   people's projects" section first: the upstream CONTRIBUTING.md, the pull
   request template, and agent files decide what the description must contain
   (linked issues, a named reviewer, checklists, AI disclosure).
-- Use the `human-readable` skill for the body.
+- Write the body from [`template.md`](template.md), merged with the repo's own
+  pull request template the way that file says.
+- Use the `human-readable` skill for the body, before drafting it.
 - Default title: the commit subject when the PR has one commit.
 - Save the body to `<scratchpad>/pr-description.md`, show it in the chat in a
   fenced `markdown` block, and get approval with the picker before going on.
@@ -142,7 +144,11 @@ give its number and link.
    ```
 
 2. Write the new title and body following step 2 above (the contribution rules
-   and the `human-readable` skill still apply). Save them as
+   and the `human-readable` skill still apply). Compare the commits listed under
+   Changes with the branch: a rebase or an amend gives them new SHAs, and new
+   commits need a line. When a second commit turns up on a PR that had one, add
+   the section. A body written before the template keeps its own structure,
+   unless the user asks to change it. Save them as
    `<scratchpad>/pr-title-new.txt` and `<scratchpad>/pr-body-new.md`.
 3. Show the change in the chat as a unified diff of old against new, title and
    body separately, then ask with the picker whether to apply it. Point out any
