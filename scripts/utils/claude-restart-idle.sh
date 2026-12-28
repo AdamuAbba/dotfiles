@@ -11,7 +11,15 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 dir="${REX_CLAUDE_STATE:-$HOME/.local/state/rex-claude}"
 dry_run=false
-[ "${1:-}" = "--dry-run" ] && dry_run=true
+case "${1:-}" in
+"") ;;
+--dry-run) dry_run=true ;;
+*)
+  echo "Usage: claude-restart-idle.sh [--dry-run]" >&2
+  [ "$1" = "--help" ] || [ "$1" = "-h" ]
+  exit
+  ;;
+esac
 
 # Prints the program in front in a pane, or fails if the pane is gone
 foreground_in() {
