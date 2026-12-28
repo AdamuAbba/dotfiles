@@ -3,9 +3,9 @@
 Configuration for Rex, Superlogical's terminal multiplexer (in beta).
 `symlinks.conf` links this folder to `~/.config/rex`.
 
-- `init.lua`: loads `keys.lua`, `ask.lua` and `custom.lua`, sets which programs
-  come back after a restart (see "Getting programs back after a restart"), and
-  loads the leaf plugin when it's installed. It has no key bindings of its own
+- `init.lua`: loads `keys.lua`, `ask.lua` and `custom.lua`, and sets which
+  programs come back after a restart (see "Getting programs back after a
+  restart"). It has no key bindings of its own
 - `keys.lua`: the `ctrl+g` prefix bindings, with the quick switcher on its
   Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list. A plugin's own key is set
   in the plugin
@@ -18,7 +18,7 @@ Configuration for Rex, Superlogical's terminal multiplexer (in beta).
   registry: the list of installed plugins and the loader. Only `options.lua` is
   edited by hand. No plugins are installed yet
 - `plugins/custom/`: my own plugins, one folder each (see "Adding a plugin").
-  The rest of `plugins/` is ignored by git: leaf and rexpkg install theirs there
+  The rest of `plugins/` is ignored by git: rexpkg installs its plugins there
   - `ccrm` (also a shell alias, and "Delete Claude Sessions" in the command
     palette): lists Claude Code session transcripts. Tick the ones to go and
     press Cmd+Return; once you confirm, it moves them to the Trash with their
@@ -79,15 +79,6 @@ a plugin fails to load, the others still work and the command palette shows
    The skill (`claude/skills/rex`) and its session-start hook (in
    `claude/settings.json`) are already in this repo, so it should report both as
    current.
-
-6. Install leaf and add it to Rex. `leaf rex install` writes its plugin to
-   `rex/plugins/leaf/` (ignored by git), and `init.lua` loads it once it's
-   there. Homebrew core has an unrelated `leaf`, so install it by its tap:
-
-   ```bash
-   brew install deepanshumishraa/tap/leaf
-   leaf rex install
-   ```
 
 ## Updating Rex
 

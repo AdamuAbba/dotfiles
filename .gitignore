@@ -16,7 +16,7 @@ claude/global-instructions.md
 claude/skills/terminal-browser
 
 #============================================= Rex =============================================
-# plugins that leaf and rexpkg install; my own are in custom/
+# plugins that rexpkg installs; my own are in custom/
 rex/plugins/*
 !rex/plugins/custom/
 
