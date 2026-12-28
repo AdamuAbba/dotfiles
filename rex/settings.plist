@@ -582,6 +582,8 @@
 	<string>themedAlt</string>
 	<key>Workspace.showsActivePaneBorder</key>
 	<true/>
+	<key>Workspace.showsKeySequenceHints</key>
+	<false/>
 	<key>Workspace.showsPaneHeaders</key>
 	<false/>
 	<key>Workspace.sidebarCollapsed</key>

@@ -10,7 +10,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-. "$SCRIPT_DIR/../utils/helpers.sh"
+. "$SCRIPT_DIR/../../../../scripts/utils/helpers.sh"
 
 PROJECTS_DIR="${CLAUDE_PROJECTS_DIR:-$HOME/.claude/projects}"
 CURRENT_ID="${CLAUDE_CODE_SESSION_ID:-}"
@@ -79,7 +79,7 @@ build_items() {
 }
 
 pick() {
-    "$SCRIPT_DIR/../utils/rex-pick.sh" "$1"
+    "$SCRIPT_DIR/../../../../scripts/utils/rex-pick.sh" "$1"
 }
 
 # A session can also have a <session-uuid>/ folder beside its transcript

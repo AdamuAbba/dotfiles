@@ -16,8 +16,9 @@ claude/global-instructions.md
 claude/skills/terminal-browser
 
 #============================================= Rex =============================================
-# written by `leaf rex install`; rex/init.lua loads it only when it is there
-rex/plugins/
+# plugins that leaf and rexpkg install; my own are in custom/
+rex/plugins/*
+!rex/plugins/custom/
 
 #============================================= TMUX =============================================
 tmux/plugins/

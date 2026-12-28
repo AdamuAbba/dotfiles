@@ -25,12 +25,12 @@ alias edit-lnd="nvim ~/Library/Application\ Support/Lnd/lnd.conf"
 alias lnd="lnd --configfile=$HOME/Library/Application\ Support/Lnd/lnd.conf"
 
 #============================================= AI =============================================
-alias ccrm="$SCRIPT_DIR/ai/claude-session-delete.sh"
+alias ccrm="$CONFIG_DIR/rex/plugins/custom/ccrm/run.sh"
 
 #============================================= github =============================================
 alias edit-git-global="nvim $HOME/.config/git/config"
 alias edit-git-local='nvim "$(git rev-parse --show-toplevel)/.git/config"'
-alias gbd="$SCRIPT_DIR/git/delete-branch.sh"
+alias gbd="$CONFIG_DIR/rex/plugins/custom/gbd/run.sh"
 alias gw="$SCRIPT_DIR/git/worktree.sh"
 alias view-diff="$SCRIPT_DIR/git/view-diff.sh"
 alias rsn="$SCRIPT_DIR/git/rex-session-nuke.sh"

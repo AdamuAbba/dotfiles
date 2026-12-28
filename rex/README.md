@@ -3,16 +3,35 @@
 Configuration for Rex, Superlogical's terminal multiplexer (in beta).
 `symlinks.conf` links this folder to `~/.config/rex`.
 
-- `init.lua`: loads `keys.lua` and `ask.lua`, sets which programs come back
-  after a restart (see "Getting programs back after a restart"), and loads the
-  leaf plugin when it's installed. It has no key bindings of its own
-- `keys.lua`: the `ctrl+g` prefix bindings, the floating scratch terminal
-  (`ctrl+g f`), the key bindings list (`ctrl+g ?`), the quick switcher on its
-  Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list, and a tab picker without a
-  key ("Pick a Tab" in the command palette). The tab picker needs a Rex server
-  from 0.1.0-preview.21 on, the first with `rex.ui.pick`
+- `init.lua`: loads `keys.lua`, `ask.lua` and `custom.lua`, sets which programs
+  come back after a restart (see "Getting programs back after a restart"), and
+  loads the leaf plugin when it's installed. It has no key bindings of its own
+- `keys.lua`: the `ctrl+g` prefix bindings, with the quick switcher on its
+  Sessions (`ctrl+g s`) or Blocks (`ctrl+g b`) list. A plugin's own key is set
+  in the plugin
 - `ask.lua`: the `ask_pick` action, which lets shell scripts show a list in the
   command palette through `scripts/utils/rex-pick.sh`
+- `custom.lua`: loads every plugin in `plugins/custom/`
+- `helpers.lua`: what those plugins share, such as starting a plugin's script
+  and showing its result as a notification
+- `plugins/custom/`: my own plugins, one folder each (see "Adding a plugin").
+  The rest of `plugins/` is ignored by git: leaf and rexpkg install theirs there
+  - `ccrm` (also a shell alias, and "Delete Claude Sessions" in the command
+    palette): lists Claude Code session transcripts. Tick the ones to go and
+    press Cmd+Return; once you confirm, it moves them to the Trash with their
+    subagent folders. From the palette, the result comes as a macOS
+    notification. The alias takes `--all`, to also list headless `claude -p`
+    runs, and `--dry-run`, which only shows what you ticked
+  - `gbd` (also a shell alias, and "Delete Git Branch" in the command palette):
+    lists the branches of the repo the focused pane is in and, once you confirm,
+    deletes the one you pick locally and on the remote
+  - `float-term`: one floating scratch terminal per session (`ctrl+g f`)
+  - `keymap-list`: lists the key bindings and runs the one you pick (`ctrl+g ?`)
+  - `tab-picker`: "Pick a Tab" in the command palette
+  - `rex-key`: `ctrl+g` opens a panel that lists the keys that can follow and
+    runs the one you press; any other key closes it. It loads last and takes
+    over every `ctrl+g` key, so bind them as usual (`ctrl+g>x`) in `keys.lua` or
+    a plugin. `ctrl+g p` opens the plugins group, and Backspace goes back
 - `ctrl+hjkl` (in `keys.lua`) move between Rex panes and Neovim splits alike,
   through vim-rex-navigator. Neovim installs it
   (`nvim/lua/util/vim-rex-navigator.lua`), and until Neovim has started once on
@@ -29,6 +48,16 @@ After editing a file here, check and apply it:
 rex config check
 rex config reload
 ```
+
+## Adding a plugin
+
+Make a folder in `plugins/custom/` with an `init.lua` that calls `rex.action`,
+and `rex.bind("ctrl+g>p>x", ...)` with a free letter to list it under
+`ctrl+g p`. A shell script that does the work goes beside it as `run.sh`; start
+it with `run_script` from `helpers.lua`, which shows its result as a
+notification. `custom.lua` finds the folder on the next `rex config reload`. If
+a plugin fails to load, the others still work and the command palette shows
+"Plugin Failed to Load" with its name; run that to see the error.
 
 ## Setting up a new Mac
 

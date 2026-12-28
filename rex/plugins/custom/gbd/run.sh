@@ -151,14 +151,14 @@ main() {
     items: [inputs | {id: ., icon: "branch"} + if . == $current then {detail: "current"} else {} end]
   }')
   # rex-pick.sh exits 1 when closed without an answer, which is no error here
-  branch=$("$SCRIPT_DIR/../utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
+  branch=$("$SCRIPT_DIR/../../../../scripts/utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
 
   # "Keep it" comes first, so pressing Enter twice deletes nothing
   prompt=$(jq -nc --arg branch "$branch" '{
     title: "Delete \($branch) here and on the remote?",
     items: [{id: "keep", title: "Keep it"}, {id: "delete", title: "Delete \($branch)"}]
   }')
-  answer=$("$SCRIPT_DIR/../utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
+  answer=$("$SCRIPT_DIR/../../../../scripts/utils/rex-pick.sh" "$prompt") || exit $(($? - 1))
   [ "$answer" = "delete" ] || exit 0
 
   delete_branch "$branch" "$repo_root"

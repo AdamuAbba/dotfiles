@@ -39,6 +39,9 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 - `rex-pick.sh`: shows a list in Rex's command palette and prints what you
   picked, for other scripts to use. It needs the `ask_pick` action in
   `rex/ask.lua`
+- `notify-result.sh`: runs a command and shows the last line it printed as a
+  macOS notification. Rex plugins start their scripts through it, since they
+  have no terminal to print in
 - `rex-goto-window.sh`: switches the Rex app's screen to a tab of a session with
   `session.select`, since `rex window focus` only changes the server's active
   window
@@ -75,19 +78,9 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   every commit and push Claude makes, and the `secret-scan` skill before those.
   `.github/workflows/secret-scan.yml` runs the same scan on GitHub for every
   push and pull request to `main`, whoever makes it
-- `delete-branch.sh` (alias `gbd`): picks a branch in Rex's command palette and,
-  once you confirm, deletes it locally and on the remote. Works only in Rex
 - `rex-session-nuke.sh` (alias `rsn`): deletes the Rex session it runs in; in a
   linked worktree it first removes the worktree, its branch, folder and Claude
   Code history, asking before it loses uncommitted or unpushed work
-
-## ai
-
-- `claude-session-delete.sh` (alias `ccrm`): lists Claude Code session
-  transcripts in Rex's command palette. Tick the ones to go and press
-  Cmd+Return; once you confirm, it moves them to the Trash with their subagent
-  folders. Headless `claude -p` runs are hidden unless you pass `--all`, and
-  `--dry-run` only shows what you ticked. Works only in Rex
 
 ## mac-os
 

@@ -1,9 +1,10 @@
--- Rex config. Key bindings live in keys.lua.
+-- Rex config. Key bindings live in keys.lua, my plugins in plugins/custom/.
 -- Appearance (font, theme, padding) lives in the app's Settings, not here.
 -- Reload with `rex config reload`.
 
 require("keys")
 require("ask")
+require("custom")
 
 -- Reopen Neovim after a server restart, with at most one file or folder. -c is how
 -- view-diff opens codediff. Unsaved edits are lost: swapfile is off.
