@@ -62,13 +62,9 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
 
 ## git
 
-- `worktree.sh` (alias `gw`): makes a worktree next to the repo and opens a Rex
-  session for it. `gw <number> [name]` looks the number up on GitHub: for an
-  issue it starts a branch where Claude explains the issue and draws it with
-  visual-explainer, next to the issue's page in terminal-browser; for a PR it
-  checks the PR out and runs `/pr-review`. `gw <branch>` reuses or starts that
-  branch and opens Claude with no prompt. The Claude session gets the worktree
-  folder's name
+The worktree scripts (aliases `gw` and `rsn`) are in the
+[worktree-rex](../rex/plugins/custom/worktree-rex/README.md) Rex plugin.
+
 - `view-diff.sh` (alias `view-diff`): opens the current branch's changes in
   Neovim with codediff, from its merge base with upstream's default branch (or
   origin's, without an `upstream` remote) to the working tree, so language
@@ -78,9 +74,6 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   every commit and push Claude makes, and the `secret-scan` skill before those.
   `.github/workflows/secret-scan.yml` runs the same scan on GitHub for every
   push and pull request to `main`, whoever makes it
-- `rex-session-nuke.sh` (alias `rsn`): deletes the Rex session it runs in; in a
-  linked worktree it first removes the worktree, its branch, folder and Claude
-  Code history, asking before it loses uncommitted or unpushed work
 
 ## mac-os
 

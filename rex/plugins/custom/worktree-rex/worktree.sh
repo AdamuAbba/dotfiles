@@ -4,6 +4,7 @@
 #
 # Usage: worktree.sh <number> [name]   (an issue or a PR: GitHub numbers both from one counter)
 #        worktree.sh <branch>
+#        worktree.sh            lists this repo's worktrees, to switch to one or delete it
 # Examples, run in ~/Documents/p2poolv2/p2poolv2-main:
 #   worktree.sh 474                   issue: branch and folder issue-474-cookie-rpc-authentication
 #   worktree.sh 474 cookie-rpc-auth   issue: issue-474-cookie-rpc-auth
@@ -14,19 +15,18 @@
 # a Claude tab and a shell tab. For an issue, Claude explains it and makes a visual explanation,
 # with the issue page in terminal-browser; for a PR, Claude runs /pr-review; for a branch, Claude
 # starts with no prompt. The Claude session is named after the worktree folder.
+#
+# The list also takes typed text, such as "474 cookie-rpc-auth", and treats it as the arguments
+# above. "List Worktrees" in the command palette opens it too (see init.lua).
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-# shellcheck source=../utils/helpers.sh
-. "$SCRIPT_DIR/../utils/helpers.sh"
+UTILS="$SCRIPT_DIR/../../../../scripts/utils"
+# shellcheck source=../../../../scripts/utils/helpers.sh
+. "$UTILS/helpers.sh"
 
-validate_args() {
-  if [ $# -eq 0 ] || [ -z "${1:-}" ]; then
-    error "Usage: worktree.sh <issue or PR number> [name] | worktree.sh <branch>"
-    exit 1
-  fi
-
+check_repo() {
   if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     error "Must be run inside a git repository"
     exit 1
@@ -39,7 +39,8 @@ detect_remote() {
   elif git remote get-url origin >/dev/null 2>&1; then
     printf "origin"
   else
-    error "No git remote configured (expected 'upstream' or 'origin')"
+    #-- to stderr, since the caller captures this function's output
+    error "No git remote configured (expected 'upstream' or 'origin')" >&2
     exit 1
   fi
 }
@@ -73,12 +74,20 @@ default_branch_of() {
 }
 
 #-- matches my session names, such as p2poolv2::issue-474-cookie-rpc-auth. The repo part comes
-#-- from the remote's URL because checkout folders don't always match it (p2poolv2-main)
+#-- from the remote's URL because checkout folders don't always match it (p2poolv2-main), and the
+#-- main checkout's session is <repo>::main whatever its folder is called
 session_name_for() {
-  local url
+  local url folder
   url="$(git remote get-url "$2")"
   url="${url%.git}"
-  printf "%s::%s" "${url##*/}" "$(basename "$1")"
+  folder="$(basename "$1")"
+  [ "$1" = "$(main_checkout)" ] && folder=main
+  printf "%s::%s" "${url##*/}" "$folder"
+}
+
+#-- git lists the main checkout first
+main_checkout() {
+  git worktree list --porcelain | sed -n '1s/^worktree //p'
 }
 
 session_id_for() {
@@ -251,11 +260,55 @@ start_branch() {
   open_session "$worktree_path" "$remote" ""
 }
 
-main() {
-  validate_args "$@"
+#-- Lists this repo's worktrees in Rex's picker, then switches to the chosen one or deletes it.
+#-- Typed text that matches none of them is handled like command-line arguments.
+list_worktrees() {
+  local remote="$1" sessions current items="" path branch name detail prompt answer
+  sessions="$(rex ls --json | jq -r '.sessions[].label')"
+  current="$(git rev-parse --show-toplevel)"
 
-  local target="$1" name="${2:-}" remote repo found kind title url
-  remote="$(detect_remote)"
+  while IFS=$'\t' read -r path branch; do
+    [ -d "$path" ] || continue #-- its folder was deleted without git worktree remove
+    name="$(session_name_for "$path" "$remote")"
+    detail=""
+    grep -qxF -- "$name" <<<"$sessions" && detail="open"
+    [ "$path" = "$current" ] && detail="current"
+    items+="$(jq -nc --arg id "$path" --arg title "${name#*::}" --arg branch "$branch" --arg detail "$detail" \
+      '{id: $id, title: $title, subtitle: $branch, detail: $detail, icon: "branch"}')"$'\n'
+  done < <(git worktree list --porcelain | awk '
+    /^worktree / {path = substr($0, 10); branch = "no branch"}
+    /^branch /   {branch = substr($0, 19)}
+    /^$/         {print path "\t" branch}')
+
+  prompt="$(jq -sc '{title: "Worktrees", placeholder: "Filter, or type an issue, PR or new branch",
+    allow_other: true, items: .}' <<<"$items")"
+  #-- rex-pick.sh exits 1 when closed without an answer, which is no error here
+  answer="$("$UTILS/rex-pick.sh" "$prompt")" || exit $(($? - 1))
+
+  case "$answer" in
+  "{"*) #-- typed text comes back as {"text": "..."}
+    local typed
+    read -ra typed < <(jq -r .text <<<"$answer")
+    [ "${#typed[@]}" -eq 0 ] || start "$remote" "${typed[@]}"
+    return
+    ;;
+  esac
+
+  path="$answer"
+  name="$(session_name_for "$path" "$remote")"
+  if [ "$path" != "$(main_checkout)" ]; then #-- which can't be deleted, so there's nothing to ask
+    prompt="$(jq -nc --arg name "${name#*::}" '{title: $name, items: ["Switch", "Delete"]}')"
+    answer="$("$UTILS/rex-pick.sh" "$prompt")" || exit $(($? - 1))
+    [ "$answer" != "Delete" ] || exec "$SCRIPT_DIR/delete.sh" "$path" "$(session_id_for "$name")"
+  fi
+  #-- as the palette closes, the app goes back to the pane it opened over (Rex bug), so let it close
+  sleep 0.3
+  #-- quiet, since from the palette its last line would come as a notification on every switch
+  open_session "$path" "$remote" "" >/dev/null
+}
+
+start() {
+  local remote="$1" target="$2" name="${3:-}" repo found kind title url
   repo="$(gh repo view "$(git remote get-url "$remote")" --json nameWithOwner --jq .nameWithOwner)"
 
   case "$target" in
@@ -279,6 +332,17 @@ main() {
     fi
     ;;
   esac
+}
+
+main() {
+  local remote
+  check_repo
+  remote="$(detect_remote)"
+  if [ $# -eq 0 ]; then
+    list_worktrees "$remote"
+  else
+    start "$remote" "$@"
+  fi
 }
 
 main "$@"

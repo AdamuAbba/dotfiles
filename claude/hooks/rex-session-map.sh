@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SessionStart/SessionEnd hook: remember which Claude session runs in which Rex
-# pane, for claude-restart-idle and rex-session-nuke.
+# pane, for claude-restart-idle and worktree-rex's delete.sh.
 [ -n "$REX_BLOCK" ] || exit 0
 input=$(cat)
 dir="${REX_CLAUDE_STATE:-$HOME/.local/state/rex-claude}"

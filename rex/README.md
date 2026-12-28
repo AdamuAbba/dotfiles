@@ -25,6 +25,9 @@ Configuration for Rex, Superlogical's terminal multiplexer (in beta).
     subagent folders. From the palette, the result comes as a macOS
     notification. The alias takes `--all`, to also list headless `claude -p`
     runs, and `--dry-run`, which only shows what you ticked
+  - `worktree-rex` (`ctrl+g p w`, and the shell aliases `gw` and `rsn`): lists
+    the repo's git worktrees, each with a Rex session of its own, to switch to,
+    make or delete. See its [README](plugins/custom/worktree-rex/README.md)
   - `gbd` (also a shell alias, and "Delete Git Branch" in the command palette):
     lists the branches of the repo the focused pane is in and, once you confirm,
     deletes the one you pick locally and on the remote
@@ -54,13 +57,16 @@ rex config reload
 
 ## Adding a plugin
 
-Make a folder in `plugins/custom/` with an `init.lua` that calls `rex.action`,
-and `rex.bind("ctrl+g>p>x", ...)` with a free letter to list it under
-`ctrl+g p`. A shell script that does the work goes beside it as `run.sh`; start
-it with `run_script` from `helpers.lua`, which shows its result as a
-notification. `custom.lua` finds the folder on the next `rex config reload`. If
-a plugin fails to load, the others still work and the command palette shows
-"Plugin Failed to Load" with its name; run that to see the error.
+Make a folder in `plugins/custom/` with an `init.lua` that calls `rex.action`.
+Give the plugin a layer of its own under `ctrl+g p`: pick a free letter, name
+the layer with `helpers.groups["p x"] = "Name"`, and bind each action one key
+deeper with `rex.bind("ctrl+g>p>x>l", ...)`. `worktree-rex` is the example; the
+older plugins have a single key right under `ctrl+g p`. A shell script that does
+the work goes beside it as `run.sh`; start it with `run_script` from
+`helpers.lua`, which shows its result as a notification. `custom.lua` finds the
+folder on the next `rex config reload`. If a plugin fails to load, the others
+still work and the command palette shows "Plugin Failed to Load" with its name;
+run that to see the error.
 
 ## Setting up a new Mac
 

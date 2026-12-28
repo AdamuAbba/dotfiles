@@ -31,9 +31,9 @@ alias ccrm="$CONFIG_DIR/rex/plugins/custom/ccrm/run.sh"
 alias edit-git-global="nvim $HOME/.config/git/config"
 alias edit-git-local='nvim "$(git rev-parse --show-toplevel)/.git/config"'
 alias gbd="$CONFIG_DIR/rex/plugins/custom/gbd/run.sh"
-alias gw="$SCRIPT_DIR/git/worktree.sh"
+alias gw="$CONFIG_DIR/rex/plugins/custom/worktree-rex/worktree.sh"
 alias view-diff="$SCRIPT_DIR/git/view-diff.sh"
-alias rsn="$SCRIPT_DIR/git/rex-session-nuke.sh"
+alias rsn="$CONFIG_DIR/rex/plugins/custom/worktree-rex/delete.sh"
 
 #============================================= POSIX/Unix util (enhancements) ========================================
 # Claude Code's shell copies these aliases, and its commands parse ls output

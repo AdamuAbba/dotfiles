@@ -12,7 +12,6 @@ local dir = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*)/")
 local leader = "ctrl+g"
 local bounds = { 0.125, 0.68, 0.75, 0.3 }
 local label = "rex-key"
-local groups = { p = "Plugins" } -- what a key that opens a group is called
 
 -- What shift turns a key into, since Rex wants keys written without it
 local shifted = { ["4"] = "$", ["/"] = "?", ["\\"] = "|", ["-"] = "_" }
@@ -63,16 +62,18 @@ rex.action({
       local text = key_text(entry.key)
       command[#command + 1] = text
       command[#command + 1] = (titles[entry.action] or entry.action) .. helpers.args_text(entry.args)
-      local group = text:match("^(%S+) ")
-      if group and not group_keys[group] then
+      -- "p w l" is in the group "p w", which is in the group "p"
+      local group = text:match("^(.+) ")
+      while group and not group_keys[group] do
         group_keys[group] = true
         group_keys[#group_keys + 1] = group
+        group = group:match("^(.+) ")
       end
     end
     -- After the entries, whose place in the list is the index panel.sh runs them by
     for _, group in ipairs(group_keys) do
       command[#command + 1] = group
-      command[#command + 1] = "+" .. (groups[group] or group)
+      command[#command + 1] = "+" .. (helpers.groups[group] or group)
     end
     check(rex.session.new_layer({
       layout = rex.layout.block({

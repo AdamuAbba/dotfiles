@@ -1,6 +1,9 @@
 -- Shared by the plugins in plugins/custom/.
 local helpers = {}
 
+-- What rex-key calls a key that opens a group. A plugin adds its own, such as "p w".
+helpers.groups = { p = "Plugins" }
+
 -- Returns a call's result, or stops the action with the call's error
 function helpers.check(result, err)
   if err ~= nil then
