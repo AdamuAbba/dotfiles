@@ -1,2 +1,4 @@
 # Third-party Hammerspoon Spoons, kept as their authors ship them
 hammerspoon/.hammerspoon/Spoons/
+# Written by rexpkg, which would undo any reformatting
+rex/rexpkg/

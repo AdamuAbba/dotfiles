@@ -39,3 +39,6 @@ if leaf_file then
 end
 -- open: idle classic simulator extensions:fd19da63781f056d
 -- <<< leaf <<<
+
+-- Plugins installed with rexpkg: https://github.com/bedirhangull/rexpkg
+require("rexpkg")

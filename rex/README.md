@@ -14,6 +14,9 @@ Configuration for Rex, Superlogical's terminal multiplexer (in beta).
 - `custom.lua`: loads every plugin in `plugins/custom/`
 - `helpers.lua`: what those plugins share, such as starting a plugin's script
   and showing its result as a notification
+- `rexpkg/`: written by `rexpkg`, which installs plugins from the community
+  registry: the list of installed plugins and the loader. Only `options.lua` is
+  edited by hand. No plugins are installed yet
 - `plugins/custom/`: my own plugins, one folder each (see "Adding a plugin").
   The rest of `plugins/` is ignored by git: leaf and rexpkg install theirs there
   - `ccrm` (also a shell alias, and "Delete Claude Sessions" in the command
