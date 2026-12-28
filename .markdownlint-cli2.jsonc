@@ -6,6 +6,8 @@
   },
   "ignores": [
     "CHANGELOG.md",
+    // the text of a pull request, which has no top-level heading
+    ".github/pull_request_template.md",
     // written by `rex skill setup`
     "claude/skills/rex/**",
     "/Users/abba/.local/state/nvim/**"
