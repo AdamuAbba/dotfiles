@@ -11,20 +11,23 @@ cask_version() {
   brew list --cask --versions "$1" 2>/dev/null | awk '{ print $2 }'
 }
 
-claude_before=$(cask_version claude-code)
+claude_before=$(cask_version claude-code@latest)
 browser_before=$(cask_version terminal-browser)
 
-brew update && brew upgrade -y && brew cleanup --prune=all || exit
+# One package failing doesn't stop the others from upgrading, so carry on to the
+# restarts and exit with the failure at the end
+brew update && brew upgrade -y && brew cleanup --prune=all
+status=$?
 
-claude_after=$(cask_version claude-code)
+claude_after=$(cask_version claude-code@latest)
 browser_after=$(cask_version terminal-browser)
 
 if [ "$claude_before" = "$claude_after" ] && [ "$browser_before" = "$browser_after" ]; then
-  exit 0
+  exit "$status"
 fi
 if ! rex session ls -q >/dev/null 2>&1; then
   warning "Rex isn't running, so nothing was restarted"
-  exit 0
+  exit "$status"
 fi
 
 if [ "$claude_before" != "$claude_after" ]; then
@@ -35,3 +38,4 @@ if [ "$browser_before" != "$browser_after" ]; then
   info "terminal-browser $browser_before -> $browser_after: restarting every browser"
   "$SCRIPT_DIR/tb-restart.sh"
 fi
+exit "$status"
