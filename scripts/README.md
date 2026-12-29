@@ -24,6 +24,14 @@ Shell scripts, mostly run through aliases. `symlinks.conf` links this folder to
   Starship prompt and the Claude Code status line once the branch's last commit
   was the head of a merged GitHub PR. It needs `gh` signed in, and caches
   answers in `~/.cache/branch-merged`
+- `project-root.sh`: prints the folder that holds a project's shared `CLAUDE.md`
+  and `HANDOFFS.md`: the one around its worktrees, or the checkout itself when
+  it sits among other repos. The `handoff` skill, its hook and `rsn` use it
+- `handoffs.sh`: prints the path of the project's `HANDOFFS.md` and the name of
+  each handoff in it
+- `handoff-pick.sh`: shows those handoffs in Rex's picker and prints the first
+  message for Claude. The `claude` function in `zshrc-config/ai/claude.zsh` runs
+  it before starting Claude
 - `rex-session.sh`: prints the ID of the Rex session a pane is in, for the
   scripts and hooks that need it
 - `tb-open.sh`: opens a page as a background tab in a Rex session's

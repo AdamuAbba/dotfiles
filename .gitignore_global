@@ -8,6 +8,7 @@
 AGENTS.md
 CLAUDE.md
 .handoff/
+HANDOFFS.md
 env
 env.example
 **/.env

@@ -50,7 +50,7 @@ unsaved_work() {
 }
 
 # Lists handoff docs saved inside the worktree, which removing it would delete.
-# They belong in the main checkout's .handoff/ (the handoff skill puts them there)
+# They belong in the project root's HANDOFFS.md (the handoff skill puts them there)
 handoff_docs_in() {
   local worktree="$1" file
   [ -d "$worktree/.handoff" ] && find "$worktree/.handoff" -type f
@@ -128,7 +128,7 @@ main() {
     if [ -n "$handoff" ]; then
       warning "A handoff doc is inside $worktree, so removing it deletes the doc too:"
       echo "$handoff"
-      info "Move it to $main_repo/.handoff/ to keep it."
+      info "Move it to $("$UTILS/project-root.sh")/HANDOFFS.md to keep it."
       loses="${loses:+$loses, }a handoff doc"
     fi
     confirm "Delete $name?${loses:+ Loses $loses}" "Delete $name" "Its folder, branch, Claude history and Rex session"

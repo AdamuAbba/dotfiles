@@ -36,7 +36,8 @@ folder to `~/zshrc-config`, which is where `.zshrc` sources them from.
 - `general_zsh_config.zsh`, `theme.zsh`: general settings and colours
 - `homebrew.zsh`: Homebrew's environment
 - `ai/providers.zsh`: `GITHUB_TOKEN` and `PENPOT_MCP_TOKEN`, read from the macOS
-  keychain; `ai/claude.zsh`: Claude Code settings
+  keychain; `ai/claude.zsh`: Claude Code settings, and the `claude` function
+  that offers a project's handoffs before starting
 - `rex.zsh`: Rex on `PATH` and its completion
 - `auto-reload.zsh`: reloads an open shell before its next prompt when a file in
   `zsh/` or `zshrc-config/` changed after it started, unless it has jobs
