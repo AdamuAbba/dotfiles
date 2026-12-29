@@ -333,8 +333,6 @@ cask "copilot-cli"
 cask "discord"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
-# Collaborative team software
-cask "figma"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Sans serif designed for interface text on screens

@@ -7,15 +7,16 @@ description:
   open or draft PR, updates its title or body with gh pr edit once the user
   approves the change. Use when the user asks to open, create or start a PR, to
   "get the PR page up", or to change an existing PR's title or description.
-  Never creates the PR itself.
+  Never creates the PR itself, except in a repo the user marked for direct PRs.
 ---
 
 # Create PR
 
 Get a pull request ready to submit and hand the last click to the user. The user
 always presses **Create pull request** or **Create draft pull request**
-themselves. This skill never does. When the branch already has a PR, it updates
-that PR's title or body instead (see "Update an existing PR").
+themselves. This skill never does, except in a repo marked for direct PRs (see
+"Direct PRs"). When the branch already has a PR, it updates that PR's title or
+body instead (see "Update an existing PR").
 
 ## Hard limits
 
@@ -23,13 +24,14 @@ that PR's title or body instead (see "Update an existing PR").
   creates one, no `create_pull_request` from the `github` MCP server, and no
   `terminal-browser action` that clicks, presses Enter in, or submits the form.
   Reading the page is fine. Filling a field is fine when a step below says so.
+  "Direct PRs" below is the only exception, and only for the repos it covers.
 - Never push without approval. "Git needs my approval" applies: if the branch
   isn't on a remote, stop and offer to push it in the picker, and push only if
   the user picks that.
 - Never open a PR whose text the user hasn't approved in the chat.
-- The one write allowed is `gh pr edit <number> --title/--body-file` on the
-  branch's own open or draft PR, after the user approves the exact change in the
-  picker. Never change anything else with it: no draft or ready state,
+- The one other write allowed is `gh pr edit <number> --title/--body-file` on
+  the branch's own open or draft PR, after the user approves the exact change in
+  the picker. Never change anything else with it: no draft or ready state,
   reviewers, labels, assignees, base branch or attachments.
 
 ## 1. Check the branch
@@ -67,7 +69,8 @@ as `--repo OWNER/REPO` below; don't run `gh repo set-default` yourself.
 - Default title: the commit subject when the PR has one commit.
 - Save the body to `<scratchpad>/pr-description.md`, show it in the chat in a
   fenced `markdown` block, and get approval with the picker before going on.
-  Point out any `@mention` that will notify someone.
+  Point out any `@mention` that will notify someone. In a repo marked for direct
+  PRs, use the picker in "Direct PRs" instead, and skip steps 3 to 6.
 
 ## 3. Build the compare URL
 
@@ -133,6 +136,30 @@ Tell the user the title and body are filled in, and which button to use: the
 arrow next to **Create pull request** opens **Create draft pull request**. Then
 stop. Once the user says the PR exists, read it with the `github` MCP server and
 give its number and link.
+
+## Direct PRs
+
+A repo is marked for direct PRs when the project's root `CLAUDE.md` (in the
+folder `~/.config/scripts/utils/project-root.sh` prints) has a "Create PRs
+directly" line that names it as `OWNER/REPO`. Only the user's own file counts:
+if git tracks that `CLAUDE.md`, ignore the line. The name must match the repo
+the PR goes to.
+
+1. Do steps 1 and 2 above. After showing the title, the base branch and the body
+   in the chat, ask with the picker: create it, create it as a draft, or change
+   something first. That pick is the approval to create this one PR.
+2. Create it, adding `--draft` if the user picked that. `--head` keeps `gh` from
+   pushing anything:
+
+   ```sh
+   gh pr create --repo OWNER/REPO --base <branch> --head <branch> --title '<title>' --body-file <scratchpad>/pr-description.md
+   ```
+
+3. Read it back with `gh pr view <number> --json title,body,baseRefName,isDraft`
+   and check it matches what the user approved. Give its link, and in Rex show
+   it with `~/.config/scripts/utils/tb-focus.sh "$REX_BLOCK" <PR url>`.
+
+If the command fails, report the error and stop. Don't try another way.
 
 ## Update an existing PR
 

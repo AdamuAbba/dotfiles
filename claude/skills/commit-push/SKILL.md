@@ -133,4 +133,5 @@ Only for a branch other than the default
   with the `create-pr` skill, or stop.
 - Without one, picker: open a PR with the `create-pr` skill, or stop.
 - On yes, run `create-pr` with the Skill tool. Its rules apply from there: the
-  user presses Create pull request, and it never pushes.
+  user presses Create pull request, except in a repo marked for direct PRs, and
+  it never pushes.
