@@ -35,8 +35,11 @@ always presses **Comment** themselves. This skill never does.
 - Mark each image's place with a placeholder line such as `IMG_MAILBOX`, and put
   the image's label above it in bold if the comment has several images.
 - Save the text to `<scratchpad>/comment.md`, show it in the chat in a fenced
-  `markdown` block with the image paths listed under it, and get approval with
-  the picker. Point out every `@mention`, since each one notifies that person.
+  `markdown` block with the image paths listed under it, and point out every
+  `@mention`, since each one notifies that person. Then ask in text whether to
+  go on, and end the turn with no picker, which would hide the draft. Go on only
+  when the user's reply says to. If they ask for changes, show the new text the
+  same way.
 
 ## 2. Open the page
 
