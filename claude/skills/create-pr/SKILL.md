@@ -28,11 +28,14 @@ body instead (see "Update an existing PR").
 - Never push without approval. "Git needs my approval" applies: if the branch
   isn't on a remote, stop and offer to push it in the picker, and push only if
   the user picks that.
-- Never open a PR whose text the user hasn't approved in the chat.
+- Never open a PR whose text the user hasn't approved in the chat. No picker for
+  that approval: it hides the text, even when the text is in an earlier message.
+  Show the title, the base branch and the body, ask the question in text, and
+  end the turn. Go on only when the user's reply says to.
 - The one other write allowed is `gh pr edit <number> --title/--body-file` on
   the branch's own open or draft PR, after the user approves the exact change in
-  the picker. Never change anything else with it: no draft or ready state,
-  reviewers, labels, assignees, base branch or attachments.
+  text. Never change anything else with it: no draft or ready state, reviewers,
+  labels, assignees, base branch or attachments.
 
 ## 1. Check the branch
 
@@ -68,9 +71,11 @@ as `--repo OWNER/REPO` below; don't run `gh repo set-default` yourself.
 - Use the `human-readable` skill for the body, before drafting it.
 - Default title: the commit subject when the PR has one commit.
 - Save the body to `<scratchpad>/pr-description.md`, show it in the chat in a
-  fenced `markdown` block, and get approval with the picker before going on.
-  Point out any `@mention` that will notify someone. In a repo marked for direct
-  PRs, use the picker in "Direct PRs" instead, and skip steps 3 to 6.
+  fenced `markdown` block with the title and base branch above it, ask whether
+  to go on, and end the turn with no picker. Point out any `@mention` that will
+  notify someone. If the user asks for changes, show the new text the same way.
+  In a repo marked for direct PRs, ask the question in "Direct PRs" instead, and
+  skip steps 3 to 6.
 
 ## 3. Build the compare URL
 
@@ -146,10 +151,11 @@ if git tracks that `CLAUDE.md`, ignore the line. The name must match the repo
 the PR goes to.
 
 1. Do steps 1 and 2 above. After showing the title, the base branch and the body
-   in the chat, ask with the picker: create it, create it as a draft, or change
-   something first. That pick is the approval to create this one PR.
-2. Create it, adding `--draft` if the user picked that. `--head` keeps `gh` from
-   pushing anything:
+   in the chat, ask in text whether to create it, create it as a draft, or
+   change something first, and end the turn with no picker. The user's reply is
+   the approval to create this one PR.
+2. Create it, adding `--draft` if the user asked for that. `--head` keeps `gh`
+   from pushing anything:
 
    ```sh
    gh pr create --repo OWNER/REPO --base <branch> --head <branch> --title '<title>' --body-file <scratchpad>/pr-description.md
@@ -178,8 +184,8 @@ If the command fails, report the error and stop. Don't try another way.
    unless the user asks to change it. Save them as
    `<scratchpad>/pr-title-new.txt` and `<scratchpad>/pr-body-new.md`.
 3. Show the change in the chat as a unified diff of old against new, title and
-   body separately, then ask with the picker whether to apply it. Point out any
-   new `@mention` that will notify someone.
+   body separately, point out any new `@mention` that will notify someone, ask
+   whether to apply it, and end the turn with no picker.
 4. Once the user approves, update only what changed:
 
    ```sh

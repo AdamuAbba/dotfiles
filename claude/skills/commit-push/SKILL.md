@@ -15,10 +15,11 @@ Running `/commit-push` asks for one commit and one push of the current branch to
 `origin`. It allows nothing else: no amend, rebase, merge, reset, stash, tag,
 force push or new branch. Each step below ends with a picker (context in one
 message, the picker in the next), and the next step starts only after the user
-picks to go on. Step 5 is the exception: the message is approved in text. Every
-picker has a "Stop here" option that leaves everything as it is. Keep each
-step's message to what the user decides on. No checklists of how a draft meets
-the rules.
+picks to go on. Text the user has to read before approving, the commit message
+in step 5 and the PR's title and body in step 7, is the exception: a picker
+hides it, so it is approved in text. Every picker has a "Stop here" option that
+leaves everything as it is. Keep each step's message to what the user decides
+on. No checklists of how a draft meets the rules.
 
 ## 1. Look at the repo
 
@@ -132,6 +133,7 @@ Only for a branch other than the default
   `tb-focus.sh "$REX_BLOCK" <PR url>` in Rex. Picker: update its title or body
   with the `create-pr` skill, or stop.
 - Without one, picker: open a PR with the `create-pr` skill, or stop.
-- On yes, run `create-pr` with the Skill tool. Its rules apply from there: the
-  user presses Create pull request, except in a repo marked for direct PRs, and
-  it never pushes.
+- On yes, run `create-pr` with the Skill tool. Its rules apply from there: it
+  shows the title and body and ends the turn with no picker, the user presses
+  Create pull request, except in a repo marked for direct PRs, and it never
+  pushes.
