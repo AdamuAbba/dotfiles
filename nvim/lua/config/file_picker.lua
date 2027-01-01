@@ -73,6 +73,13 @@ vim.keymap.set("x", "<leader>sw", function()
 end, { desc = "Grep selection" })
 
 --============================================= File Picker =============================================
+local rex_pick = require("config.rex_pick")
+
+-- type a command and leave it open for its argument
+local function start_cmdline(command)
+  vim.api.nvim_feedkeys(":" .. command .. " ", "n", false)
+end
+
 local filescache = {}
 local cache_cwd = nil
 
@@ -129,10 +136,59 @@ vim.api.nvim_create_autocmd("CmdlineEnter", {
   end,
 })
 
-vim.keymap.set("n", "<leader>ff", ":find ", { desc = "Pick File" })
+vim.keymap.set("n", "<leader>ff", function()
+  filescache = {}
+  local cwd = vim.uv.cwd()
+
+  local items = {}
+  for i, file in ipairs(get_files()) do
+    items[i] = { id = file, icon = rex_pick.file_icon(file) }
+  end
+
+  rex_pick.pick({ title = "Files", items = items }, function(file)
+    if file then
+      vim.cmd.edit(vim.fn.fnameescape(vim.fs.joinpath(cwd, file)))
+    end
+  end, function()
+    start_cmdline("find")
+  end)
+end, { desc = "Pick File" })
 
 --============================================= Buffer Picker =============================================
-vim.keymap.set("n", "<leader>fb", ":buffer ", { desc = "Pick Buffer" })
+vim.keymap.set("n", "<leader>fb", function()
+  local current = vim.api.nvim_get_current_buf()
+  local buffers = vim.fn.getbufinfo({ buflisted = 1 })
+
+  -- last used first, with the current one at the end, so Return goes back
+  table.sort(buffers, function(a, b)
+    if (a.bufnr == current) ~= (b.bufnr == current) then
+      return b.bufnr == current
+    end
+    if a.lastused ~= b.lastused then
+      return a.lastused > b.lastused
+    end
+    return a.bufnr < b.bufnr
+  end)
+
+  local items = {}
+  for i, buffer in ipairs(buffers) do
+    local name = vim.fn.fnamemodify(buffer.name, ":~:.")
+    items[i] = {
+      id = tostring(buffer.bufnr),
+      title = name ~= "" and name or "[No Name]",
+      icon = rex_pick.file_icon(name),
+      detail = buffer.changed == 1 and "unsaved" or buffer.bufnr == current and "current" or nil,
+    }
+  end
+
+  rex_pick.pick({ title = "Buffers", items = items }, function(id)
+    if id then
+      vim.cmd.buffer(id)
+    end
+  end, function()
+    start_cmdline("buffer")
+  end)
+end, { desc = "Pick Buffer" })
 
 --============================================= Help File Picker =============================================
 vim.keymap.set("n", "<leader>sh", ":help ", { desc = "Help File" })

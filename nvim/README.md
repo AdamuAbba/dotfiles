@@ -10,7 +10,8 @@ plugin manager. Plugins install on first launch; exact versions are pinned in
   shared config.
 - **`lua/<category>/<plugin>.lua`**: installs (`vim.pack.add`) and configures
   one plugin.
-- **`lua/config/`**: options, keymaps, autocmds, LSP setup and user commands.
+- **`lua/config/`**: options, keymaps, autocmds, LSP setup, user commands and
+  pickers. Files, buffers and `vim.ui.select` menus open in Rex's picker.
 - **`after/lsp/<server>.lua`**: per-server LSP settings. Servers are switched on
   in `lua/config/lsp.lua`.
 - **`plugin/`**: small hand-written plugins (grep, line moving, sessions).

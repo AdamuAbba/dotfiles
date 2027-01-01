@@ -61,6 +61,14 @@ end
 
 ---@type vim.lsp.Config
 return {
+  -- Disable Copilot completion for some files "Need to get off the AI high somehow"
+  -- list would increase with time till I'm clean and my brain works like it used to again.
+  root_dir = function(bufnr, on_dir)
+    local exclude_filetypes = { "rust" }
+    if not vim.list_contains(exclude_filetypes, vim.bo[bufnr].filetype) then
+      on_dir(vim.fs.root(bufnr, ".git"))
+    end
+  end,
   on_attach = function(client, bufnr)
     vim.api.nvim_buf_create_user_command(bufnr, "LspCopilotSignIn", function()
       sign_in(bufnr, client)
@@ -68,16 +76,5 @@ return {
     vim.api.nvim_buf_create_user_command(bufnr, "LspCopilotSignOut", function()
       sign_out(bufnr, client)
     end, { desc = "Sign out Copilot with GitHub" })
-
-    -- Disable Copilot completion for some files "Need to get off the AI high somehow"
-    -- list would increase with time till I'm clean and my brain works like it used to again.
-    local exclude_filetypes = { "rust" }
-    local ft = vim.api.nvim_get_option_value("filetype", { buf = bufnr, scope = "local" })
-    for _, excluded in ipairs(exclude_filetypes) do
-      if ft == excluded then
-        client:stop()
-        return
-      end
-    end
   end,
 }

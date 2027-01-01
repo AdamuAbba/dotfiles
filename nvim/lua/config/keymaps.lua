@@ -102,13 +102,16 @@ map({ "n", "i", "v" }, "<Right>", "<NOP>", { noremap = true })
 map({ "n", "v" }, "<C-g>", "<NOP>", { noremap = true })
 map({ "n", "v" }, "q", "<NOP>", { noremap = true })
 
---- accept completion with <CR> in insert mode
+--- <CR> accepts the selected completion; with none selected it starts a new line
 vim.keymap.set("i", "<CR>", function()
   if vim.fn.pumvisible() == 1 then
-    return vim.api.nvim_replace_termcodes("<C-y>", true, false, true)
+    if vim.fn.complete_info({ "selected" }).selected ~= -1 then
+      return vim.keycode("<C-y>")
+    end
+    return vim.keycode("<C-e>") .. require("mini.pairs").cr()
   end
-  return "\n"
-end, { expr = true })
+  return require("mini.pairs").cr()
+end, { expr = true, replace_keycodes = false })
 
 --============================================= Open URL =============================================
 local open_command = "xdg-open"
