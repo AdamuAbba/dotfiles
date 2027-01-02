@@ -10,8 +10,12 @@
 # - `npm run build -- --jCmd=4 ttf::IosevkaInput`.
 #   !!! This will probably take a lot of time (at least 4 minutes) with 100%
 #   CPU usage on 4 cores and significant amount of RAM used !!!
-# - Move files from 'dist/IosevkaInput/TTF' to 'fonts' dotfiles directory and
-#   follow its README.
+# - Copy files from 'dist/IosevkaInput/TTF' to a new folder 'in', then add the
+#   Nerd Font icons, keeping the font's name and its own characters:
+#   docker run --rm -e PN=4 -v "$PWD/in:/in" -v "$PWD/out:/out" \
+#     nerdfonts/patcher --complete --careful --makegroups -1
+# - Move files from 'out' to 'fonts/Iosevka' in the dotfiles and copy them to
+#   '~/Library/Fonts'.
 
 [buildPlans.IosevkaInput]
 family = "IosevkaInput"
