@@ -9,6 +9,7 @@ MenuItem.category = nil
 MenuItem.modifier = {}
 MenuItem.key = nil
 MenuItem.desc = nil
+MenuItem.status = nil
 MenuItem.args = {}
 
 MenuItem.row = nil
@@ -185,7 +186,10 @@ function MenuItem:getWhichKeyDisplayText()
     prefix = self:prefix() .. ""
   end
 
-  return keyPart .. prefix .. self.desc
+  -- Read each time the menu opens, such as an on/off icon
+  local status = self.status and (" " .. self.status()) or ""
+
+  return keyPart .. prefix .. self.desc .. status
 end
 
 ----------------------------------------------------------------------------------------------------

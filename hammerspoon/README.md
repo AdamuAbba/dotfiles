@@ -13,6 +13,9 @@ Hammerspoon configuration. `symlinks.conf` links `.hammerspoon/` to
   - `application.lua` centres and maximises Finder, Activity Monitor, System
     Settings, Safari, Ghostty, Netflix, WhatsApp and ChatGPT when they open or
     come to the front
+  - `keep_awake.lua` keeps the Mac from sleeping while the Rex app runs, on
+    battery and with the lid closed too, until the battery drops below 15%.
+    Switch it on or off in MenuHammer under `hyper+t`, `shift+p`, `k`.
   - `caffeinate.lua` and `screen.lua` exist but are switched off in
     `watchers/init.lua`
 - `Spoons/`: plugins, first downloaded and now maintained in this repo; edit
@@ -34,3 +37,13 @@ brew install --cask hammerspoon
 Then run `scripts/utils/symlinks.sh --create` from the repo root, open
 Hammerspoon, and grant it Accessibility in System Settings > Privacy & Security
 so it can move windows and read keys.
+
+Keep awake needs root for one `pmset` setting. This lets admin users run just
+those two commands without a password:
+
+```bash
+echo '%admin ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1' |
+  sudo tee /etc/sudoers.d/keep-awake >/dev/null
+sudo chmod 440 /etc/sudoers.d/keep-awake
+sudo visudo -c
+```

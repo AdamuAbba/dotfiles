@@ -2,3 +2,4 @@
 -- require("watchers.screen"):start()
 require("watchers.pathwatcher"):start()
 require("watchers.application"):start()
+require("watchers.keep_awake"):start()

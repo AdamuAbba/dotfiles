@@ -7,6 +7,16 @@ local display_helper = require("helpers.display_helper")
 local media_helper = require("helpers.media_helper")
 local utils = require("helpers.utils")
 
+-- Nerd Font toggle on (U+F205) and toggle off (U+F204), for an item's status
+local function toggle_icon(on)
+  return on and "" or ""
+end
+
+-- Whether a macOS setting is switched on
+local function setting_on(domain, key)
+  return hs.execute(string.format("/usr/bin/defaults read %s %s 2>/dev/null", domain, key)):match("^1") ~= nil
+end
+
 -- If enabled, the menus will appear over fullscreen applications.
 -- However, the Hammerspoon dock icon will also be disabled (required for fullscreen).
 menuShowInFullscreen = false
@@ -48,7 +58,7 @@ menuRowHeight = 30
 menuOuterPadding = 0
 
 -- Menu width in pixels for vertical layout
-menuWidth = 250
+menuWidth = 320
 
 -- Menu positioning (bottom-left corner)
 menuPaddingX = 30 -- Distance from left edge
@@ -735,6 +745,10 @@ menuHammerMenuList = {
             end,
           },
         },
+        status = function()
+          local win = hs.window.focusedWindow()
+          return toggle_icon(win and win:isFullScreen())
+        end,
       },
       {
         cons.cat.action,
@@ -1362,6 +1376,10 @@ menuHammerMenuList = {
             end,
           },
         },
+        status = function()
+          local output = hs.audiodevice.defaultOutputDevice()
+          return toggle_icon(output and output:muted())
+        end,
       },
       {
         cons.cat.action,
@@ -1515,6 +1533,10 @@ menuHammerMenuList = {
         {
           { cons.act.keycombo, { "cmd", "alt" }, "d" },
         },
+        -- on means always shown, off means it hides by itself
+        status = function()
+          return toggle_icon(not setting_on("com.apple.dock", "autohide"))
+        end,
       },
       {
         cons.cat.action,
@@ -1540,6 +1562,10 @@ menuHammerMenuList = {
             end,
           },
         },
+        status = function()
+          local details = hs.wifi.interfaceDetails()
+          return toggle_icon(details and details.power)
+        end,
       },
       {
         cons.cat.action,
@@ -1554,6 +1580,26 @@ menuHammerMenuList = {
             end,
           },
         },
+        status = function()
+          return toggle_icon(not setting_on("NSGlobalDomain", "_HIHideMenuBar"))
+        end,
+      },
+      {
+        cons.cat.action,
+        "",
+        "k",
+        "Toggle Keep Awake",
+        {
+          {
+            cons.act.func,
+            function()
+              require("watchers.keep_awake"):toggle()
+            end,
+          },
+        },
+        status = function()
+          return toggle_icon(require("watchers.keep_awake").is_on())
+        end,
       },
     },
   },

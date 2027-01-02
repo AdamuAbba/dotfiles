@@ -186,6 +186,9 @@ function Menu:createMenuItems()
                             column,
                             commands,
                             remainOpen)
+
+        -- Optional function whose text is shown after the description
+        self.menuItems[index].status = menuItem.status
     end
 end
 
